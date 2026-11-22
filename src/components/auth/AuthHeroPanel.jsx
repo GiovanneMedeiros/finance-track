@@ -7,10 +7,11 @@ import { CardStack } from '@/components/auth/CardStack'
 const MotionDiv = motion.div
 const MotionSpan = motion.span
 
+// Fatos do produto (sem métricas de uso inventadas).
 const stats = [
-  { value: 48, suffix: 'k+', label: 'faturas importadas' },
-  { value: 2.3, suffix: 'M', prefix: 'R$ ', decimals: 1, label: 'economizados/mês' },
-  { value: 4.9, suffix: '★', decimals: 1, label: 'avaliação média' },
+  { value: 0, prefix: 'R$ ', label: 'no plano Grátis' },
+  { value: 29.9, prefix: 'R$ ', decimals: 2, label: 'por mês no Premium' },
+  { value: 500, label: 'linhas por importação CSV' },
 ]
 
 function Counter({ value, prefix = '', suffix = '', decimals = 0 }) {
@@ -80,7 +81,7 @@ export function AuthHeroPanel({ onStartClick, onLearnMoreClick }) {
           <span className="rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
             Novo
           </span>
-          Importação automática de faturas em PDF
+          Premium com Pix ou cartão de crédito
           <Sparkles size={13} />
         </MotionDiv>
 
@@ -104,7 +105,7 @@ export function AuthHeroPanel({ onStartClick, onLearnMoreClick }) {
           transition={{ duration: 0.6, delay: 0.15 }}
           className="max-w-xl text-base leading-7 text-slate-600 dark:text-slate-300 sm:text-lg"
         >
-          Conecte as faturas do <RotatingWord /> e de qualquer banco. O FinanceTrack organiza seus
+          Registre os gastos dos cartões <RotatingWord /> e de qualquer banco. O FinanceTrack organiza seus
           gastos por categoria, mostra para onde vai seu dinheiro e ajuda você a bater suas metas.
         </MotionDiv>
 
@@ -143,22 +144,11 @@ export function AuthHeroPanel({ onStartClick, onLearnMoreClick }) {
           transition={{ delay: 0.4 }}
           className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400"
         >
-          <div className="flex -space-x-2">
-            {['#a855f7', '#22c55e', '#f97316', '#3b82f6'].map((color, i) => (
-              <span
-                key={color}
-                className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-white text-[10px] font-bold text-white dark:border-slate-950"
-                style={{ background: color }}
-              >
-                {['MC', 'JP', 'AL', 'RS'][i]}
-              </span>
-            ))}
-          </div>
+          <ShieldCheck size={14} className="shrink-0 text-emerald-500" />
           <span>
-            <strong className="text-slate-800 dark:text-white">+12 mil pessoas</strong> já organizam
-            suas finanças
+            <strong className="text-slate-800 dark:text-white">Plano Grátis sem cartão de crédito.</strong> Premium por
+            R$ 29,90/mês.
           </span>
-          <ShieldCheck size={14} className="hidden text-emerald-500 sm:block" />
         </MotionDiv>
 
         <div className="grid grid-cols-3 gap-3">

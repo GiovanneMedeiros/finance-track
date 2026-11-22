@@ -149,10 +149,7 @@ export function FinanceAIPage({ onSignOut }) {
           plan={profile.plan}
           isPremium={isPremium}
           onOpenPremium={() => setShowPremium(true)}
-          onOpenModal={() => {}}
-          onEditBalance={() => {}}
-          monthlyGoal={{ target: 1500, current: 930 }}
-          onEditGoal={() => {}}
+          monthlyGoal={null}
         />
       }
       header={

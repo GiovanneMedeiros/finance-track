@@ -10,21 +10,18 @@ export function MetricsGrid({ summary, displayBalance }) {
         value={displayBalance || summary.formattedBalance}
         accent="#34d399"
         icon={Landmark}
-        trend={12}
       />
       <SummaryCard
         title="Total de receitas"
         value={summary.formattedIncome}
         accent="#5eead4"
         icon={TrendingUp}
-        trend={18}
       />
       <SummaryCard
         title="Total de despesas"
         value={summary.formattedExpense}
         accent="#fb7185"
         icon={TrendingDown}
-        trend={-7}
       />
     </div>
   )

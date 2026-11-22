@@ -77,7 +77,7 @@ export function SettingsPage({ onSignOut }) {
 
   return (
     <AppShell
-      sidebar={<Sidebar balanceLabel="R$ 0,00" formattedIncome="R$ 0,00" formattedExpense="R$ 0,00" plan={profile?.plan} isPremium={isPremium} monthlyGoal={null} />}
+      sidebar={<Sidebar plan={profile?.plan} isPremium={isPremium} monthlyGoal={null} />}
       header={<Header currentDateLabel={formatLongDate(new Date())} transactionCount={0} onSignOut={onSignOut} />}
     >
       <div className="space-y-6">

@@ -22,19 +22,21 @@ export function SummaryCard({ title, value, accent, icon, trend }) {
         </div>
       </div>
 
-      <div className="mt-4 flex items-center gap-2 text-[13px] text-[var(--text-secondary)]">
-        <span
-          className="inline-flex items-center gap-1 rounded-full px-2 py-0.5"
-          style={{
-            backgroundColor: isPositive ? 'rgba(94,234,212,0.12)' : 'rgba(251,113,133,0.12)',
-            color: isPositive ? 'var(--income)' : 'var(--expense)',
-          }}
-        >
-          {isPositive ? <ArrowUpRight size={13} /> : <ArrowDownRight size={13} />}
-          {Math.abs(trend)}%
-        </span>
-        <span>em relacao ao periodo anterior</span>
-      </div>
+      {typeof trend === 'number' ? (
+        <div className="mt-4 flex items-center gap-2 text-[13px] text-[var(--text-secondary)]">
+          <span
+            className="inline-flex items-center gap-1 rounded-full px-2 py-0.5"
+            style={{
+              backgroundColor: isPositive ? 'rgba(94,234,212,0.12)' : 'rgba(251,113,133,0.12)',
+              color: isPositive ? 'var(--income)' : 'var(--expense)',
+            }}
+          >
+            {isPositive ? <ArrowUpRight size={13} /> : <ArrowDownRight size={13} />}
+            {Math.abs(trend)}%
+          </span>
+          <span>em relacao ao periodo anterior</span>
+        </div>
+      ) : null}
     </Card>
   )
 }

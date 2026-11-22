@@ -21,6 +21,9 @@ import { NavLink } from 'react-router-dom'
 
 import { Button } from '@/components/ui/Button'
 import { PremiumBadge } from '@/components/ui/PremiumBadge'
+import { useCustomBalance } from '@/hooks/useCustomBalance'
+import { useTransactions } from '@/hooks/useTransactions'
+import { formatCurrency } from '@/utils/formatters'
 
 const navGroups = [
   {
@@ -98,7 +101,27 @@ function NavGroup({ title, items }) {
   )
 }
 
-export function Sidebar({ balanceLabel, formattedIncome, formattedExpense, onOpenModal, onEditBalance, monthlyGoal, onEditGoal, isPremium, onOpenPremium }) {
+// Páginas que não informam o saldo recebem o resumo real da conta.
+function SidebarWithSummary(props) {
+  const { summary } = useTransactions()
+  const { customBalance } = useCustomBalance()
+  const balance = customBalance != null ? customBalance : summary.balance
+  return (
+    <SidebarView
+      {...props}
+      balanceLabel={formatCurrency(balance)}
+      formattedIncome={summary.formattedIncome}
+      formattedExpense={summary.formattedExpense}
+    />
+  )
+}
+
+export function Sidebar(props) {
+  if (props.balanceLabel === undefined) return <SidebarWithSummary {...props} />
+  return <SidebarView {...props} />
+}
+
+function SidebarView({ balanceLabel, formattedIncome, formattedExpense, onOpenModal, onEditBalance, monthlyGoal, onEditGoal, isPremium, onOpenPremium }) {
   const goalTarget = monthlyGoal?.target ?? 0
   const goalCurrent = monthlyGoal?.current ?? 0
   const goalPercent = goalTarget > 0 ? Math.min(Math.round((goalCurrent / goalTarget) * 100), 100) : 0

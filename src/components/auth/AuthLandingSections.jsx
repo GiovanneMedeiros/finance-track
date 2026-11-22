@@ -55,8 +55,8 @@ export function BankMarquee() {
 const features = [
   {
     icon: FileUp,
-    title: 'Importe faturas em segundos',
-    text: 'Envie o PDF da fatura e cada lançamento é lido, datado e categorizado automaticamente.',
+    title: 'Importe extratos em CSV',
+    text: 'Envie o CSV exportado do banco, confira a prévia e salve só os lançamentos válidos.',
     color: 'from-emerald-500 to-teal-500',
   },
   {
@@ -145,8 +145,8 @@ export function DashboardPreview() {
             Seu ano financeiro em um olhar
           </h2>
           <p className="text-sm leading-6 text-slate-600 dark:text-slate-400">
-            Receitas, despesas e saldo atualizados a cada fatura importada. Alertas inteligentes avisam
-            quando uma categoria sai do planejado.
+            Receitas, despesas e saldo atualizados a cada lançamento. No orçamento, você vê quando uma
+            categoria passa do limite.
           </p>
           <div className="grid grid-cols-2 gap-3 pt-2">
             {[
@@ -229,7 +229,7 @@ const plans = [
     features: [
       'Dashboard com receitas, despesas e saldo',
       'Lançamentos e categorias ilimitados',
-      'Importação de faturas em PDF',
+      'Importação de extratos em CSV',
       'Cartões de todos os bancos',
       'Modo claro e escuro',
     ],
@@ -327,12 +327,12 @@ const securityItems = [
   {
     icon: KeyRound,
     title: 'Nunca pedimos a senha do banco',
-    text: 'Você importa o PDF da fatura. Não conectamos na sua conta bancária nem guardamos credenciais de banco.',
+    text: 'Você registra os gastos ou importa um CSV. Não conectamos na sua conta bancária nem guardamos credenciais de banco.',
   },
   {
     icon: FileLock2,
-    title: 'A fatura é lida no seu navegador',
-    text: 'O PDF é processado no seu próprio dispositivo. Só os lançamentos que você confirmar são salvos.',
+    title: 'Você confere antes de salvar',
+    text: 'Na importação de CSV, você vê a prévia dos lançamentos. Só o que você confirmar é salvo.',
   },
   {
     icon: UserCheck,

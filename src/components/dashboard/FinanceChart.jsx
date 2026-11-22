@@ -1,4 +1,4 @@
-import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 
 import { Card } from '@/components/ui/Card'
 import { formatCurrency } from '@/utils/formatters'
@@ -40,7 +40,7 @@ export function FinanceChart({ data, balanceLabel, isPremium = false }) {
               <Bar dataKey="expense" name="Despesas" radius={[18, 18, 8, 8]} fill="#fb7185" />
             </BarChart>
           ) : (
-            <BarChart data={data} barSize={52}>
+            <BarChart data={data} barSize={32}>
               <CartesianGrid stroke="rgba(148,163,184,0.14)" vertical={false} />
               <XAxis
                 dataKey="name"
@@ -65,11 +65,8 @@ export function FinanceChart({ data, balanceLabel, isPremium = false }) {
                 }}
                 formatter={(value) => formatCurrency(value)}
               />
-              <Bar dataKey="value" radius={[18, 18, 8, 8]}>
-                {data.map((entry) => (
-                  <Cell key={entry.name} fill={entry.color} />
-                ))}
-              </Bar>
+              <Bar dataKey="income" name="Receitas" radius={[18, 18, 8, 8]} fill="#5eead4" />
+              <Bar dataKey="expense" name="Despesas" radius={[18, 18, 8, 8]} fill="#fb7185" />
             </BarChart>
           )}
         </ResponsiveContainer>

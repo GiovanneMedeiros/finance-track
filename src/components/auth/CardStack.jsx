@@ -176,10 +176,10 @@ export function CardStack() {
           </span>
           <div>
             <div className="text-xs font-semibold text-slate-900 dark:text-white">
-              Fatura {activeCard.bank} importada
+              Compra no {activeCard.bank} registrada
             </div>
             <div className="text-[11px] text-slate-500 dark:text-slate-400">
-              {18 + active * 7} lançamentos categorizados
+              Parcela {active + 2} de 10 na fatura de dezembro
             </div>
           </div>
         </MotionDiv>

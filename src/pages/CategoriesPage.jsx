@@ -131,9 +131,6 @@ export function CategoriesPage({ onSignOut }) {
     <AppShell
       sidebar={
         <Sidebar
-          balanceLabel={`R$ 0,00`}
-          formattedIncome="R$ 0,00"
-          formattedExpense="R$ 0,00"
           plan={profile?.plan}
           isPremium={isPremium}
           onOpenPremium={() => setIsPremiumModalOpen(true)}
@@ -159,7 +156,7 @@ export function CategoriesPage({ onSignOut }) {
           }
         />
 
-        <div className="grid gap-6 xl:grid-cols-[1.2fr_340px]">
+        <div className="grid gap-6">
           <div className="space-y-5">
             <div className="grid gap-4 sm:grid-cols-2">
               <Card className="p-5">
@@ -195,17 +192,6 @@ export function CategoriesPage({ onSignOut }) {
                 rowKey={(item) => item.id}
               />
             )}
-          </div>
-
-          <div className="space-y-4">
-            <div className="rounded-3xl border border-slate-900/10 bg-white p-5 dark:border-white/10 dark:bg-slate-950/5">
-              <p className="text-sm font-semibold text-slate-950 dark:text-white">Subcategorias inteligentes</p>
-              <p className="mt-2 text-sm text-[var(--text-secondary)]">Organize seus gastos em grupos e receba avisos quando estiver próximo do limite.</p>
-            </div>
-            <div className="rounded-3xl border border-slate-900/10 bg-white p-5 dark:border-white/10 dark:bg-slate-950/5">
-              <p className="text-sm font-semibold text-slate-950 dark:text-white">Regras automáticas</p>
-              <p className="mt-2 text-sm text-[var(--text-secondary)]">Atribua categorias com base em condições e deixe o app trabalhar por você.</p>
-            </div>
           </div>
         </div>
       </div>

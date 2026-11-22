@@ -95,9 +95,6 @@ export function GoalsPage({ onSignOut }) {
     <AppShell
       sidebar={
         <Sidebar
-          balanceLabel="R$ 0,00"
-          formattedIncome="R$ 0,00"
-          formattedExpense="R$ 0,00"
           plan={profile?.plan}
           isPremium={isPremium}
           monthlyGoal={null}

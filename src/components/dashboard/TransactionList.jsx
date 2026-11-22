@@ -82,7 +82,11 @@ export function TransactionList({ transactions, onRemove, onEdit }) {
                   size="icon"
                   variant="ghost"
                   className="text-[var(--text-secondary)] hover:text-rose-200"
-                  onClick={() => void onRemove(transaction.id).catch(() => {})}
+                  onClick={() => {
+                    if (window.confirm(`Excluir "${transaction.title}"? Essa ação não pode ser desfeita.`)) {
+                      void onRemove(transaction.id).catch(() => {})
+                    }
+                  }}
                 >
                   <Trash2 size={16} />
                 </Button>

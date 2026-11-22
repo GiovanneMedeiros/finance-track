@@ -179,7 +179,7 @@ export function AuthPage({ onAuthenticate, authError, isSubmitting }) {
           {/* Banks */}
           <section id="bancos" className="scroll-mt-24 space-y-5">
             <p className="text-center text-xs font-semibold uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-              Funciona com as faturas dos principais bancos
+              Cadastre cartões de qualquer banco
             </p>
             <BankMarquee />
           </section>

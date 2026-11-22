@@ -122,7 +122,7 @@ export function TransactionsPage({ onSignOut }) {
           }
         />
 
-        <div className="grid gap-5 xl:grid-cols-[1.6fr_380px] xl:gap-6">
+        <div className="grid gap-5 xl:gap-6">
           <div className="space-y-5">
             <div className="grid gap-4 md:grid-cols-[1fr_300px] xl:grid-cols-[1.2fr_380px]">
               <div className="rounded-3xl border border-slate-900/10 bg-slate-950/[0.03] p-5 dark:border-white/10 dark:bg-white/[0.04]">
@@ -188,19 +188,6 @@ export function TransactionsPage({ onSignOut }) {
                 onEdit={openEditTransaction}
               />
             )}
-          </div>
-
-          <div className="space-y-5">
-            <div className="space-y-4">
-              <div className="rounded-3xl border border-slate-900/10 bg-white p-5 dark:border-white/10 dark:bg-slate-950/5">
-                <p className="text-sm font-semibold text-slate-950 dark:text-white">Exportação CSV</p>
-                <p className="mt-2 text-sm text-[var(--text-secondary)]">Exporte suas transações em CSV para contabilidade e análise externa.</p>
-              </div>
-              <div className="rounded-3xl border border-slate-900/10 bg-white p-5 dark:border-white/10 dark:bg-slate-950/5">
-                <p className="text-sm font-semibold text-slate-950 dark:text-white">Etiquetas e observações</p>
-                <p className="mt-2 text-sm text-[var(--text-secondary)]">Organize categorias automáticas e adicione notas detalhadas à transação.</p>
-              </div>
-            </div>
           </div>
         </div>
       </div>
