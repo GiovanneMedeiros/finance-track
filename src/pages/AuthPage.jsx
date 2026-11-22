@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion, useScroll, useTransform } from 'framer-motion'
-import { Menu, Wallet, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 
 import { AuthFormPanel } from '@/components/auth/AuthFormPanel'
 import { AuthHeroPanel } from '@/components/auth/AuthHeroPanel'
@@ -97,9 +97,12 @@ export function AuthPage({ onAuthenticate, authError, isSubmitting }) {
           />
           <nav className="relative mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
             <a href="#" className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#10b981,#0d9488)] text-white shadow-[0_8px_20px_-6px_rgba(16,185,129,0.7)]">
-                <Wallet size={18} />
-              </span>
+              <img
+                src="/finance-track-mark.svg"
+                alt=""
+                aria-hidden="true"
+                className="h-9 w-9 shrink-0 drop-shadow-[0_4px_12px_rgba(20,184,166,0.3)]"
+              />
               <span className="font-display text-lg font-bold">FinanceTrack</span>
             </a>
             <div className="hidden items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300 md:flex">
