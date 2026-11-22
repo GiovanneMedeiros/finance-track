@@ -136,7 +136,7 @@ export function OpenFinancePanel({
               A autorização acontece no Pluggy e na instituição. O FinanceTrack não recebe nem armazena sua senha bancária ou o número completo do cartão.
             </p>
             <p className="mt-2 text-xs text-[var(--text-secondary)]">
-              Os dados importados ficam separados das compras cadastradas manualmente para evitar duplicidades.
+              As compras importadas entram automaticamente nos seus gastos, marcadas como “via banco”. Pagamentos de fatura e estornos não são contados como gasto.
             </p>
           </div>
         </div>
@@ -278,7 +278,7 @@ export function OpenFinancePanel({
       <section className="space-y-3">
         <div>
           <h2 className="text-lg font-semibold">Transações importadas</h2>
-          <p className="text-sm text-[var(--text-secondary)]">Transações bancárias não alteram as compras manuais nem os cálculos de fatura do FinanceTrack.</p>
+          <p className="text-sm text-[var(--text-secondary)]">Cada compra também aparece em Transações e nos totais do Dashboard. Evite lançar manualmente a mesma compra para não duplicar.</p>
         </div>
         {transactions.length ? (
           <Card className="divide-y divide-slate-900/5 p-0 dark:divide-white/5">

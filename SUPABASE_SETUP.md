@@ -10,6 +10,8 @@ Para a integração Pluggy, aplique [`supabase/migrations/20261114170000_pluggy_
 
 Depois, aplique [`supabase/migrations/20261115192000_finance_ai.sql`](./supabase/migrations/20261115192000_finance_ai.sql) para o Finance AI e [`supabase/migrations/20261120193000_cakto_payments.sql`](./supabase/migrations/20261120193000_cakto_payments.sql) para os pagamentos Premium via Cakto.
 
+Para que as compras de cartão sincronizadas pela Pluggy entrem nos gastos, aplique por último [`supabase/migrations/20261122120000_open_finance_expenses.sql`](./supabase/migrations/20261122120000_open_finance_expenses.sql). Ela cria, por trigger, uma despesa em `transactions` (com `source = 'open_finance'`) para cada compra com valor positivo, sem duplicar a cada sincronização, e importa as compras já sincronizadas.
+
 Antes de executá-la em qualquer ambiente:
 
 1. Faça backup do banco e teste primeiro em um projeto de staging.
@@ -87,7 +89,7 @@ Para validar no Sandbox:
 4. Após autorizar, confirme que a instituição e os cartões aparecem na tela. Verifique a sincronização manual e os webhooks; a disponibilidade de limite, datas e transações depende dos dados realmente devolvidos pelo conector.
 5. Confira o isolamento com outra conta FinanceTrack antes de produção.
 
-As transações Open Finance ficam separadas das compras manuais. O saldo atual informado pela conta pode ser mostrado como snapshot, mas não representa uma fatura histórica detalhada. Se o conector não fornecer datas ou limites, o FinanceTrack os deixa como não informados; não calcula nem inventa faturas. Desconectar revoga o item na Pluggy e apaga, em cascata, os dados importados daquela conexão.
+As compras Open Finance com valor positivo viram despesas em `transactions`, marcadas como “via banco”; pagamentos de fatura e estornos (valores negativos) não entram como gasto. Se o usuário apagar uma despesa importada, ela não é recriada. Elas continuam separadas das compras manuais de Meus Cartões. O saldo atual informado pela conta pode ser mostrado como snapshot, mas não representa uma fatura histórica detalhada. Se o conector não fornecer datas ou limites, o FinanceTrack os deixa como não informados; não calcula nem inventa faturas. Desconectar revoga o item na Pluggy e apaga, em cascata, os dados importados daquela conexão.
 
 ## Recursos temporariamente indisponíveis
 

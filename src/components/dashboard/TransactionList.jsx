@@ -1,4 +1,4 @@
-import { Pencil, Trash2 } from 'lucide-react'
+import { Landmark, Pencil, Trash2 } from 'lucide-react'
 
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
@@ -46,6 +46,14 @@ export function TransactionList({ transactions, onRemove, onEdit }) {
                   <span>{transaction.category}</span>
                   <span className="h-1 w-1 rounded-full bg-slate-500" />
                   <span>{formatShortDate(transaction.date)}</span>
+                  {transaction.source === 'open_finance' ? (
+                    <span
+                      title={transaction.description || 'Importada automaticamente do banco'}
+                      className="inline-flex items-center gap-1 rounded-full bg-sky-500/10 px-2 py-0.5 text-[11px] font-medium text-sky-700 dark:text-sky-300"
+                    >
+                      <Landmark size={11} aria-hidden="true" /> via banco
+                    </span>
+                  ) : null}
                 </div>
               </div>
             </div>
