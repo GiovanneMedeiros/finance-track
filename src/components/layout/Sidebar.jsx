@@ -12,6 +12,7 @@ import {
   Pencil,
   PiggyBank,
   Settings,
+  Sparkles,
   Tag,
   Target,
   Wallet,
@@ -44,6 +45,7 @@ const navGroups = [
     title: 'Sistema',
     items: [
       { label: 'Importações', icon: Import, path: '/imports' },
+      { label: 'Finance AI', icon: Sparkles, path: '/finance-ai' },
       { label: 'Configurações', icon: Settings, path: '/settings' },
     ],
   },
@@ -107,7 +109,12 @@ export function Sidebar({ balanceLabel, formattedIncome, formattedExpense, onOpe
     <aside className="panel-strong flex w-full flex-col border-emerald-400/15 p-4 transition-colors duration-300 sm:p-5 lg:sticky lg:top-5 lg:min-h-full lg:w-[270px] lg:p-4">
       {/* ── Brand ── */}
       <div className="flex items-center gap-3 px-1">
-        <img src="/logo.png" alt="FinanceTrack" className="h-9 w-9 rounded-lg shadow-[0_6px_16px_rgba(20,184,166,0.28)]" />
+        <img
+          src="/finance-track-mark.svg"
+          alt=""
+          aria-hidden="true"
+          className="h-10 w-10 shrink-0 drop-shadow-[0_4px_12px_rgba(20,184,166,0.3)]"
+        />
         <div className="min-w-0">
           <p className="text-[13px] font-semibold text-slate-950 dark:text-white">FinanceTrack</p>
           <p className="text-[10px] text-[var(--text-secondary)]">Controle com clareza</p>

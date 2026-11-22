@@ -35,7 +35,7 @@ export function CategoriesPage({ onSignOut }) {
   const [formError, setFormError] = useState('')
 
   const { categories, loading, error, addCategory, updateCategory, removeCategory } = useCategories()
-  const { profile, isPremium } = useUserPlan()
+  const { profile, isPremium, upgradeToPremium } = useUserPlan()
 
   const categorySummary = useMemo(() => {
     const grouped = categories.reduce(
@@ -272,7 +272,7 @@ export function CategoriesPage({ onSignOut }) {
       <PremiumCheckoutModal
         open={isPremiumModalOpen}
         onClose={() => setIsPremiumModalOpen(false)}
-        onUpgrade={() => setIsPremiumModalOpen(false)}
+        onUpgrade={upgradeToPremium}
         isPremium={isPremium}
         expiresAt={profile?.subscription_expires_at ? new Date(profile.subscription_expires_at).toLocaleDateString('pt-BR') : null}
       />

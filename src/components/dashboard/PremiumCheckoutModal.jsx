@@ -1,18 +1,32 @@
 import { useState } from 'react'
-import { Sparkles } from 'lucide-react'
+import { Loader2, Sparkles } from 'lucide-react'
 
 import { Button } from '@/components/ui/Button'
 import { Modal } from '@/components/ui/Modal'
+import { startPremiumCheckout } from '@/services/checkoutService'
 import { formatCurrency } from '@/utils/formatters'
 
 const PREMIUM_PRICE = 29.9
 
-export function PremiumCheckoutModal({ open, onClose, isPremium, expiresAt }) {
-  const [checkoutNotice, setCheckoutNotice] = useState(false)
+export function PremiumCheckoutModal({ open, onClose, onUpgrade, isPremium, expiresAt }) {
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState('')
 
   const handleClose = () => {
-    setCheckoutNotice(false)
+    setError('')
     onClose()
+  }
+
+  const handleUpgrade = async () => {
+    setError('')
+    setIsLoading(true)
+    try {
+      // Em caso de sucesso o navegador é redirecionado para a Cakto.
+      await (onUpgrade ?? startPremiumCheckout)()
+    } catch (upgradeError) {
+      setError(upgradeError instanceof Error ? upgradeError.message : 'Não foi possível iniciar o checkout.')
+      setIsLoading(false)
+    }
   }
 
   return (
@@ -55,12 +69,22 @@ export function PremiumCheckoutModal({ open, onClose, isPremium, expiresAt }) {
         {!isPremium ? (
           <div className="space-y-3">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-sm text-slate-600 dark:text-slate-300">Checkout e pagamentos serão configurados depois.</p>
-              <Button onClick={() => setCheckoutNotice(true)}>Assinar agora</Button>
+              <p className="text-sm text-slate-600 dark:text-slate-300">
+                Finalize a assinatura com Pix ou cartão de crédito no checkout seguro da Cakto.
+              </p>
+              <Button onClick={handleUpgrade} disabled={isLoading}>
+                {isLoading ? (
+                  <>
+                    <Loader2 size={16} className="animate-spin" /> Abrindo checkout...
+                  </>
+                ) : (
+                  'Assinar agora'
+                )}
+              </Button>
             </div>
-            {checkoutNotice ? (
-              <p role="status" className="text-sm text-amber-700 dark:text-amber-300">
-                O checkout ainda não está configurado. Nenhuma cobrança foi feita e seu plano não foi alterado.
+            {error ? (
+              <p role="alert" className="text-sm text-rose-600 dark:text-rose-400">
+                {error}
               </p>
             ) : null}
           </div>

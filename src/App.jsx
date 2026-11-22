@@ -4,6 +4,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { useSupabaseAuth } from '@/hooks/useSupabaseAuth'
 import { translateAuthError } from '@/utils/authErrors'
 import { isSupabaseConfigured } from '@/services/supabaseClient'
+import { FinanceAIFloatingButton } from '@/components/financeAI/FinanceAIFloatingButton'
 
 const AuthPage = lazy(() => import('@/pages/AuthPage').then((module) => ({ default: module.AuthPage })))
 const DashboardPage = lazy(() => import('@/pages/DashboardPage').then((module) => ({ default: module.DashboardPage })))
@@ -15,6 +16,7 @@ const PlanningPage = lazy(() => import('@/pages/PlanningPage').then((module) => 
 const GoalsPage = lazy(() => import('@/pages/GoalsPage').then((module) => ({ default: module.GoalsPage })))
 const ReportsPage = lazy(() => import('@/pages/ReportsPage').then((module) => ({ default: module.ReportsPage })))
 const ImportsPage = lazy(() => import('@/pages/ImportsPage').then((module) => ({ default: module.ImportsPage })))
+const FinanceAIPage = lazy(() => import('@/pages/FinanceAIPage').then((module) => ({ default: module.FinanceAIPage })))
 const SettingsPage = lazy(() => import('@/pages/SettingsPage').then((module) => ({ default: module.SettingsPage })))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })))
 
@@ -99,10 +101,12 @@ function App() {
           <Route path="/categories" element={<CategoriesPage onSignOut={signOut} />} />
           <Route path="/reports" element={<ReportsPage onSignOut={signOut} />} />
           <Route path="/imports" element={<ImportsPage onSignOut={signOut} />} />
+          <Route path="/finance-ai" element={<FinanceAIPage onSignOut={signOut} />} />
           <Route path="/settings" element={<SettingsPage onSignOut={signOut} />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
+      <FinanceAIFloatingButton />
     </BrowserRouter>
   )
 }

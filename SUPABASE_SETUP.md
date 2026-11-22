@@ -8,6 +8,8 @@ Para habilitar **Meus Cartões**, aplique depois [`supabase/migrations/202611141
 
 Para a integração Pluggy, aplique [`supabase/migrations/20261114170000_pluggy_open_finance.sql`](./supabase/migrations/20261114170000_pluggy_open_finance.sql) depois das migrations anteriores. Ela cria tabelas isoladas para contas, transações e snapshots de saldo, com RLS de leitura por usuário e gravação somente pelas Edge Functions. A sequência é: `20261113130000_production_readiness.sql`, `20261114130000_credit_cards.sql`, `20261114160000_sync_legacy_card_due_day.sql` (quando aplicável) e `20261114170000_pluggy_open_finance.sql`. Aplique somente migrations ainda pendentes no projeto; não execute arquivos parcialmente.
 
+Depois, aplique [`supabase/migrations/20261115192000_finance_ai.sql`](./supabase/migrations/20261115192000_finance_ai.sql) para o Finance AI e [`supabase/migrations/20261120193000_cakto_payments.sql`](./supabase/migrations/20261120193000_cakto_payments.sql) para os pagamentos Premium via Cakto.
+
 Antes de executá-la em qualquer ambiente:
 
 1. Faça backup do banco e teste primeiro em um projeto de staging.
@@ -30,6 +32,16 @@ VITE_SUPABASE_ANON_KEY=<anon-key>
 ```
 
 Nunca use uma `service_role` key no frontend. Configure também as URLs de redirecionamento de autenticação no painel do Supabase para os domínios de desenvolvimento e produção.
+
+## Pagamentos Premium (Cakto)
+
+O checkout Premium usa a Cakto. A edge function `cakto-checkout` gera o link de pagamento vinculado ao usuário logado e `cakto-webhook` libera ou revoga o Premium quando a Cakto confirma o pagamento. O navegador nunca altera `plan`, `subscription_status` ou `subscription_expires_at`: essas colunas só mudam pelas funções `grant_premium_access`/`revoke_premium_access`, executadas com `service_role`.
+
+O passo a passo (secrets, deploy das funções e cadastro do webhook) está em [`SUPABASE_CAKTO_SETUP.md`](./SUPABASE_CAKTO_SETUP.md).
+
+## Deploy na Vercel
+
+O cliente Supabase é inicializado durante o build do Vite. Configure `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` em **Project Settings → Environment Variables** na Vercel, habilite-as para **Production** (e **Preview**, se necessário) e faça um novo deploy.
 
 ## Pluggy Open Finance
 
@@ -80,5 +92,5 @@ As transações Open Finance ficam separadas das compras manuais. O saldo atual 
 ## Recursos temporariamente indisponíveis
 
 - Importação de PDF/imagem de fatura permanece desativada até existir um parser real e validado; a importação suportada atualmente é CSV.
-- Novas assinaturas Premium permanecem desativadas até existir um checkout e webhook de pagamento no servidor.
+- Novas assinaturas Premium dependem da configuração da Cakto descrita em [`SUPABASE_CAKTO_SETUP.md`](./SUPABASE_CAKTO_SETUP.md); sem os secrets e o webhook, o checkout retorna erro e nenhum plano é alterado.
 - A integração Pluggy exige os secrets, a migration, o deploy das Edge Functions, o cadastro do webhook e a validação do Sandbox descritos acima. A disponibilidade de produtos, transações, limites e datas continua sujeita ao conector e ao consentimento concedido pelo usuário.

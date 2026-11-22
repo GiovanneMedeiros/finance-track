@@ -31,7 +31,7 @@ export function TransactionsPage({ onSignOut }) {
   const [editingTransaction, setEditingTransaction] = useState(null)
 
   const { transactions, loading, error, addTransaction, updateTransaction, removeTransaction, summary } = useTransactions()
-  const { profile, isPremium } = useUserPlan()
+  const { profile, isPremium, upgradeToPremium } = useUserPlan()
 
   const filteredTransactions = useMemo(() => {
     return transactions.filter((item) => {
@@ -221,7 +221,7 @@ export function TransactionsPage({ onSignOut }) {
       <PremiumCheckoutModal
         open={isPremiumModalOpen}
         onClose={() => setIsPremiumModalOpen(false)}
-        onUpgrade={() => setIsPremiumModalOpen(false)}
+        onUpgrade={upgradeToPremium}
         isPremium={isPremium}
         expiresAt={profile?.subscription_expires_at ? new Date(profile.subscription_expires_at).toLocaleDateString('pt-BR') : null}
       />

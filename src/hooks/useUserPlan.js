@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 
+import { startPremiumCheckout } from '@/services/checkoutService'
 import { supabase } from '@/services/supabaseClient'
 import { isPremiumUser } from '@/utils/premium'
 
@@ -128,6 +129,7 @@ export function useUserPlan() {
     isPremium: isPremiumUser(profile),
     loading,
     error,
+    upgradeToPremium: startPremiumCheckout,
     setUserProfile,
     refreshProfile: fetchProfile,
   }
