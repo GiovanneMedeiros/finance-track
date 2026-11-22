@@ -93,6 +93,8 @@ As compras Open Finance com valor positivo viram despesas em `transactions`, mar
 
 ## Recursos temporariamente indisponíveis
 
+- **Conexão bancária (Pluggy) desligada** para não gerar custo. Para religar depois de contratar a Pluggy: defina `VITE_ENABLE_OPEN_FINANCE=true` na Vercel e publique de novo, configure o secret `PLUGGY_CONNECT_ENABLED=true` no Supabase, troque `PLUGGY_CLIENT_ID`/`PLUGGY_CLIENT_SECRET` pelos de produção e remova `PLUGGY_INCLUDE_SANDBOX`.
+- **Finance AI exclusivo Premium**: a função `finance-ai` recusa contas sem assinatura ativa (a OpenAI cobra por mensagem).
 - Importação de PDF/imagem de fatura permanece desativada até existir um parser real e validado; a importação suportada atualmente é CSV.
 - Novas assinaturas Premium dependem da configuração da Cakto descrita em [`SUPABASE_CAKTO_SETUP.md`](./SUPABASE_CAKTO_SETUP.md); sem os secrets e o webhook, o checkout retorna erro e nenhum plano é alterado.
 - A integração Pluggy exige os secrets, a migration, o deploy das Edge Functions, o cadastro do webhook e a validação do Sandbox descritos acima. A disponibilidade de produtos, transações, limites e datas continua sujeita ao conector e ao consentimento concedido pelo usuário.

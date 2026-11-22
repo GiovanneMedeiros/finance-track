@@ -11,6 +11,11 @@ Deno.serve(async (request) => {
   if (optionsResponse) return optionsResponse
   if (request.method !== 'POST') return jsonResponse(request, { error: 'Method not allowed.' }, 405)
 
+  // Conexão bancária desligada até existir plano pago da Pluggy.
+  if (Deno.env.get('PLUGGY_CONNECT_ENABLED') !== 'true') {
+    return jsonResponse(request, { error: 'A conexão bancária está temporariamente indisponível.' }, 503)
+  }
+
   const { user, error: authError } = await requireUser(request)
   if (authError || !user) return jsonResponse(request, { error: authError }, 401)
 

@@ -5,6 +5,8 @@ import { AppShell } from '@/app/AppShell'
 import { Sidebar } from '@/components/layout/Sidebar'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
+import { PremiumGate } from '@/components/ui/PremiumGate'
+import { PremiumCheckoutModal } from '@/components/dashboard/PremiumCheckoutModal'
 import { useCustomBalance } from '@/hooks/useCustomBalance'
 import { useTransactions } from '@/hooks/useTransactions'
 import { useUserPlan } from '@/hooks/useUserPlan'
@@ -35,10 +37,11 @@ export function FinanceAIPage({ onSignOut }) {
   const [chatError, setChatError] = useState('')
   const [historyLoading, setHistoryLoading] = useState(true)
   const [serviceReady, setServiceReady] = useState(false)
+  const [showPremium, setShowPremium] = useState(false)
 
   const { transactions, summary } = useTransactions()
   const { customBalance } = useCustomBalance()
-  const { profile, isPremium } = useUserPlan()
+  const { profile, isPremium, loading: planLoading } = useUserPlan()
 
   const financeContext = useMemo(() => buildFinanceAiContext(transactions), [transactions])
   const quickPrompts = useMemo(() => buildQuickPrompts(), [])
@@ -70,6 +73,9 @@ export function FinanceAIPage({ onSignOut }) {
   }, [])
 
   useEffect(() => {
+    // O histórico só é carregado para assinantes: a função recusa contas Free.
+    if (!isPremium) return undefined
+
     let active = true
     listFinanceAiConversations()
       .then((result) => {
@@ -92,7 +98,7 @@ export function FinanceAIPage({ onSignOut }) {
     return () => {
       active = false
     }
-  }, [openConversation])
+  }, [openConversation, isPremium])
 
   const handleNewConversation = () => {
     setConversationId(null)
@@ -142,7 +148,7 @@ export function FinanceAIPage({ onSignOut }) {
           formattedExpense={summary.formattedExpense}
           plan={profile.plan}
           isPremium={isPremium}
-          onOpenPremium={() => {}}
+          onOpenPremium={() => setShowPremium(true)}
           onOpenModal={() => {}}
           onEditBalance={() => {}}
           monthlyGoal={{ target: 1500, current: 930 }}
@@ -173,7 +179,7 @@ export function FinanceAIPage({ onSignOut }) {
                   : 'border-amber-400/25 bg-amber-500/10 text-amber-800 dark:text-amber-200'
               }`}>
                 <span className={`h-2 w-2 rounded-full ${serviceReady ? 'bg-emerald-500' : 'bg-amber-500'}`} />
-                {historyLoading ? 'Conectando' : serviceReady ? 'IA conectada' : 'Configuração necessária'}
+                {!isPremium ? (planLoading ? 'Verificando plano' : 'Exclusivo Premium') : historyLoading ? 'Conectando' : serviceReady ? 'IA conectada' : 'Configuração necessária'}
               </span>
 
               {onSignOut ? (
@@ -186,6 +192,18 @@ export function FinanceAIPage({ onSignOut }) {
         </header>
       }
     >
+      {!isPremium ? (
+        planLoading ? (
+          <Card className="p-6 text-sm text-[var(--text-secondary)]">Verificando o seu plano...</Card>
+        ) : (
+          <PremiumGate
+            isPremium={false}
+            title="Finance AI é exclusivo Premium"
+            description="Converse com um assistente que analisa as suas transações, aponta padrões de gasto e sugere ajustes no orçamento."
+            onUpgrade={() => setShowPremium(true)}
+          />
+        )
+      ) : (
       <div className="space-y-5 lg:space-y-6">
         <section className="grid gap-5 xl:grid-cols-[minmax(0,1.5fr)_360px] xl:gap-6">
           <Card className="min-h-[520px] border-emerald-400/15 p-0 xl:min-h-[640px]" strong>
@@ -395,6 +413,9 @@ export function FinanceAIPage({ onSignOut }) {
           ))}
         </section>
       </div>
+      )}
+
+      <PremiumCheckoutModal open={showPremium} onClose={() => setShowPremium(false)} isPremium={isPremium} />
     </AppShell>
   )
 }

@@ -1,9 +1,12 @@
 import { Bot } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
+import { useUserPlan } from '@/hooks/useUserPlan'
+
 export function FinanceAIFloatingButton() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
+  const { isPremium } = useUserPlan()
 
   const openAssistant = () => {
     if (pathname === '/finance-ai') {
@@ -13,6 +16,8 @@ export function FinanceAIFloatingButton() {
 
     navigate('/finance-ai')
   }
+
+  if (!isPremium) return null
 
   return (
     <button

@@ -169,6 +169,25 @@ async function handleRequest(request: Request) {
   }
   const userId = authData.user.id
 
+  // Finance AI usa a API paga da OpenAI: disponível apenas para assinantes Premium.
+  const { data: planProfile, error: planError } = await supabase
+    .from('profiles')
+    .select('plan, subscription_status, subscription_expires_at')
+    .eq('id', userId)
+    .maybeSingle()
+  if (planError) {
+    console.error('Finance AI plan check failed:', planError.message)
+    return jsonResponse({ error: 'Não foi possível verificar o seu plano.' }, 500, origin)
+  }
+  const expiresAt = planProfile?.subscription_expires_at ? Date.parse(planProfile.subscription_expires_at) : NaN
+  const hasPremium = planProfile?.plan === 'premium'
+    && planProfile?.subscription_status === 'active'
+    && Number.isFinite(expiresAt)
+    && expiresAt > Date.now()
+  if (!hasPremium) {
+    return jsonResponse({ error: 'O Finance AI é exclusivo para assinantes Premium.', code: 'premium_required' }, 403, origin)
+  }
+
   let payload: Record<string, unknown>
   try {
     payload = await request.json()

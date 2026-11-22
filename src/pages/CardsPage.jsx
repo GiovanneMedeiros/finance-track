@@ -34,6 +34,7 @@ import { CardPurchaseList } from '@/components/cards/CardPurchaseList'
 import { CardPurchaseModal } from '@/components/cards/CardPurchaseModal'
 import { CardVisual } from '@/components/cards/CardVisual'
 import { OpenFinancePanel } from '@/components/cards/OpenFinancePanel'
+import { OPEN_FINANCE_ENABLED } from '@/config/features'
 import { Header } from '@/components/layout/Header'
 import { Sidebar } from '@/components/layout/Sidebar'
 import { Button } from '@/components/ui/Button'
@@ -267,7 +268,7 @@ export function CardsPage({ onSignOut }) {
             ['purchases', 'Compras'],
             ['bills', 'Faturas'],
             ['insights', 'Análises'],
-            ['openFinance', 'Conectar banco'],
+            ...(OPEN_FINANCE_ENABLED ? [['openFinance', 'Conectar banco']] : []),
           ].map(([key, label]) => (
             <button
               key={key}
@@ -416,7 +417,7 @@ export function CardsPage({ onSignOut }) {
               mutating={mutating}
             />
           </div>
-        ) : activeSection === 'openFinance' ? (
+        ) : OPEN_FINANCE_ENABLED && activeSection === 'openFinance' ? (
           <OpenFinancePanel
             connections={connections}
             accounts={openFinanceAccounts}

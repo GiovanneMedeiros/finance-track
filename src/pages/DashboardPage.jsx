@@ -249,7 +249,7 @@ export function DashboardPage({ onSignOut }) {
 
           <MetricsGrid summary={summary} displayBalance={displayBalance} />
 
-          <FinanceAIDashboardCard transactions={transactions} />
+          {isPremium ? <FinanceAIDashboardCard transactions={transactions} /> : null}
 
           <PremiumUpgradeCard
             isPremium={isPremium}

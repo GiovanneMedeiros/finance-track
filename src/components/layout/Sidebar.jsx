@@ -45,7 +45,7 @@ const navGroups = [
     title: 'Sistema',
     items: [
       { label: 'Importações', icon: Import, path: '/imports' },
-      { label: 'Finance AI', icon: Sparkles, path: '/finance-ai' },
+      { label: 'Finance AI', icon: Sparkles, path: '/finance-ai', premium: true },
       { label: 'Configurações', icon: Settings, path: '/settings' },
     ],
   },
