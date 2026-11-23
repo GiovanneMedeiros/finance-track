@@ -20,3 +20,48 @@ verify_jwt = false
 
 [functions.delete-account]
 verify_jwt = true
+
+[auth]
+additional_redirect_urls = ["https://finance-track-kappa.vercel.app/**"]
+site_url = "https://finance-track-kappa.vercel.app"
+
+[auth.email]
+enable_confirmations = true
+max_frequency = "1m0s"
+otp_length = 8
+
+[auth.email.smtp]
+enabled = true
+host = "smtp.gmail.com"
+port = 465
+user = "financetrack.suporte@gmail.com"
+# Senha de app do Gmail, lida de supabase/.env (fora do git).
+pass = "env(SUPABASE_AUTH_SMTP_PASS)"
+admin_email = "financetrack.suporte@gmail.com"
+sender_name = "FinanceTrack"
+
+[auth.email.template.confirmation]
+subject = "Confirme seu cadastro no FinanceTrack"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "Redefinir sua senha do FinanceTrack"
+content_path = "./supabase/templates/recovery.html"
+
+[auth.rate_limit]
+# Gmail aceita cerca de 500 envios por dia.
+email_sent = 60
+
+[auth.sms]
+enable_confirmations = true
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+[db.pooler]
+default_pool_size = 15
+max_client_conn = 200
+
+[storage.vector]
+enabled = false
