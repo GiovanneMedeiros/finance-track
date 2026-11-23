@@ -278,7 +278,7 @@ export function AuthPage({ onAuthenticate, authError, isSubmitting }) {
           ) : null}
         </AnimatePresence>
 
-        <footer className="relative z-10 border-t border-slate-900/5 px-4 py-8 text-center text-xs text-slate-500 dark:border-white/5 dark:text-slate-500">
+        <footer className="relative z-10 border-t border-slate-900/5 px-4 py-8 text-center text-xs text-slate-600 dark:border-white/5 dark:text-slate-400">
           <nav aria-label="Documentos legais" className="mb-3 flex justify-center gap-4 text-sm">
             <Link to="/privacidade" className="hover:text-slate-900 hover:underline dark:hover:text-white">Política de Privacidade</Link>
             <Link to="/termos" className="hover:text-slate-900 hover:underline dark:hover:text-white">Termos de Uso</Link>
