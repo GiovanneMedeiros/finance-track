@@ -2,25 +2,28 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/finance-track-mark.svg" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FinanceTrack</title>
-    <script>
-      (() => {
-        const storageKey = 'finance-track:theme'
-        const storedTheme = window.localStorage.getItem(storageKey)
-        const theme =
-          storedTheme === 'light' || storedTheme === 'dark'
-            ? storedTheme
-            : window.matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark'
-              : 'light'
-
-        document.documentElement.classList.toggle('dark', theme === 'dark')
-        document.documentElement.dataset.theme = theme
-        document.documentElement.style.colorScheme = theme
-      })()
-    </script>
+    <title>FinanceTrack: controle dos gastos de todos os seus cartões</title>
+    <meta name="description" content="Organize os gastos de todos os seus cartões de crédito em um só painel. Veja quanto já gastou antes da fatura chegar, por categoria e por cartão. Grátis, sem cartão de crédito." />
+    <meta name="theme-color" content="#059669" />
+    <link rel="canonical" href="https://finance-track-kappa.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="FinanceTrack" />
+    <meta property="og:url" content="https://finance-track-kappa.vercel.app/" />
+    <meta property="og:title" content="FinanceTrack: todos os seus cartões em um só painel" />
+    <meta property="og:description" content="Veja quanto já gastou em cada cartão antes da fatura chegar. Grátis, sem cartão de crédito." />
+    <meta property="og:image" content="https://finance-track-kappa.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="FinanceTrack: todos os seus cartões, um só painel" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FinanceTrack: todos os seus cartões em um só painel" />
+    <meta name="twitter:description" content="Veja quanto já gastou em cada cartão antes da fatura chegar. Grátis, sem cartão de crédito." />
+    <meta name="twitter:image" content="https://finance-track-kappa.vercel.app/og-image.png" />
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>

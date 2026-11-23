@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 
+import { trackPurchaseIfCheckedOut } from '@/services/analytics'
 import { startPremiumCheckout } from '@/services/checkoutService'
 import { supabase } from '@/services/supabaseClient'
 import { isPremiumUser } from '@/utils/premium'
@@ -123,10 +124,17 @@ export function useUserPlan() {
     [],
   )
 
+  const isPremium = isPremiumUser(profile)
+  const userId = user?.id
+
+  useEffect(() => {
+    if (isPremium && userId) trackPurchaseIfCheckedOut(userId)
+  }, [isPremium, userId])
+
   return {
     user,
     profile,
-    isPremium: isPremiumUser(profile),
+    isPremium,
     loading,
     error,
     upgradeToPremium: startPremiumCheckout,

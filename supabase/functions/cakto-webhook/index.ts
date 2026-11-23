@@ -8,6 +8,9 @@ const ACTIVATION_EVENTS = new Set([
 ])
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 const TIMESTAMP_TOLERANCE_SECONDS = 5 * 60
+// Folga após o vencimento: a renovação pode ser cobrada horas ou dias depois
+// (Pix pago no dia seguinte, nova tentativa no cartão) sem tirar o Premium antes.
+const RENEWAL_GRACE_DAYS = 3
 
 type JsonObject = Record<string, unknown>
 
@@ -161,7 +164,9 @@ async function processOrder(
       if (sessionError) throw new Error(`Failed to update checkout session: ${sessionError.message}`)
     }
 
-    const expiresAt = addOneMonth(typeof data.paidAt === 'string' ? data.paidAt : null)
+    const paidPeriodEnd = new Date(addOneMonth(typeof data.paidAt === 'string' ? data.paidAt : null))
+    paidPeriodEnd.setUTCDate(paidPeriodEnd.getUTCDate() + RENEWAL_GRACE_DAYS)
+    const expiresAt = paidPeriodEnd.toISOString()
     const { error: grantError } = await admin.rpc('grant_premium_access', {
       p_user_id: session.user_id,
       p_expires_at: expiresAt,

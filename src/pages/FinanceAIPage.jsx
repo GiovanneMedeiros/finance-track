@@ -206,8 +206,8 @@ export function FinanceAIPage({ onSignOut }) {
           <Card className="min-h-[520px] border-emerald-400/15 p-0 xl:min-h-[640px]" strong>
             <div className="flex items-center justify-between gap-4 border-b border-slate-900/10 px-5 py-4 dark:border-white/10">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-500/10 p-1.5">
-                  <img src="/finance-track-mark.svg" alt="" aria-hidden="true" className="h-full w-full" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl">
+                  <img src="/finance-track-icon.png" alt="" aria-hidden="true" className="h-full w-full" />
                 </div>
                 <div>
                   <p className="text-[11px] uppercase tracking-[0.24em] text-[var(--text-secondary)]">Conversas</p>

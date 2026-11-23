@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion, useScroll, useTransform } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 import { AuthFormPanel } from '@/components/auth/AuthFormPanel'
 import { AuthHeroPanel } from '@/components/auth/AuthHeroPanel'
@@ -8,6 +9,7 @@ import {
   BankMarquee,
   DashboardPreview,
   FeaturesSection,
+  HowItWorksSection,
   PricingSection,
   SecuritySection,
 } from '@/components/auth/AuthLandingSections'
@@ -32,7 +34,6 @@ export function AuthPage({ onAuthenticate, authError, isSubmitting }) {
 
   const { scrollY } = useScroll()
   const headerBg = useTransform(scrollY, [0, 80], [0, 1])
-  const blobY = useTransform(scrollY, [0, 800], [0, 160])
 
   const [loginOpen, setLoginOpen] = useState(false)
 
@@ -75,14 +76,7 @@ export function AuthPage({ onAuthenticate, authError, isSubmitting }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen overflow-x-clip bg-[#f6f8fb] text-slate-900 dark:bg-[#05080f] dark:text-white">
-        {/* Animated aurora background */}
-        <MotionDiv style={{ y: blobY }} className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="aurora aurora-1" />
-          <div className="aurora aurora-2" />
-          <div className="aurora aurora-3" />
-        </MotionDiv>
-        <div className="auth-grid pointer-events-none absolute inset-0 opacity-50 dark:opacity-30" />
+      <div className="relative min-h-screen overflow-x-clip bg-[#f7faf8] text-slate-900 dark:bg-[#0b0e13] dark:text-white">
 
         {/* Navbar */}
         <MotionHeader
@@ -98,10 +92,10 @@ export function AuthPage({ onAuthenticate, authError, isSubmitting }) {
           <nav className="relative mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
             <a href="#" className="flex items-center gap-2.5">
               <img
-                src="/finance-track-mark.svg"
+                src="/finance-track-icon.png"
                 alt=""
                 aria-hidden="true"
-                className="h-9 w-9 shrink-0 drop-shadow-[0_4px_12px_rgba(20,184,166,0.3)]"
+                className="h-9 w-9 shrink-0 drop-shadow-[0_4px_12px_rgba(34,197,94,0.3)]"
               />
               <span className="font-display text-lg font-bold">FinanceTrack</span>
             </a>
@@ -113,7 +107,9 @@ export function AuthPage({ onAuthenticate, authError, isSubmitting }) {
               ))}
             </div>
             <div className="flex items-center gap-2">
-              <ThemeToggle />
+              <span className="hidden sm:inline-flex">
+                <ThemeToggle />
+              </span>
               <button
                 type="button"
                 onClick={handleAccessClick}
@@ -145,6 +141,10 @@ export function AuthPage({ onAuthenticate, authError, isSubmitting }) {
                 className="relative overflow-hidden border-b border-slate-900/5 bg-white/95 backdrop-blur-xl dark:border-white/5 dark:bg-slate-950/95 md:hidden"
               >
                 <div className="flex flex-col px-4 pb-5 pt-1">
+                  <div className="flex items-center justify-between rounded-xl px-3 py-2 text-base font-medium text-slate-700 dark:text-slate-200 sm:hidden">
+                    Tema
+                    <ThemeToggle />
+                  </div>
                   {navLinks.map((link) => (
                     <a
                       key={link.href}
@@ -158,7 +158,7 @@ export function AuthPage({ onAuthenticate, authError, isSubmitting }) {
                   <button
                     type="button"
                     onClick={handleRegisterClick}
-                    className="mt-3 inline-flex h-12 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#10b981,#0d9488)] text-sm font-semibold text-white"
+                    className="mt-3 inline-flex h-12 items-center justify-center rounded-2xl bg-emerald-600 hover:bg-emerald-700 transition-colors text-sm font-semibold text-white"
                   >
                     Criar conta grátis
                   </button>
@@ -168,13 +168,13 @@ export function AuthPage({ onAuthenticate, authError, isSubmitting }) {
           </AnimatePresence>
         </MotionHeader>
 
-        <main className="relative z-10 mx-auto max-w-7xl space-y-24 px-4 pb-20 pt-6 sm:px-6 sm:pt-10 lg:px-8">
+        <main className="relative z-10 mx-auto max-w-7xl space-y-16 px-4 pb-16 pt-6 sm:space-y-24 sm:pb-20 sm:px-6 sm:pt-10 lg:px-8">
           {/* Hero */}
           <section className="min-h-[calc(100vh-7rem)] lg:flex lg:items-center">
             <div className="w-full">
               <AuthHeroPanel
                 onStartClick={handleRegisterClick}
-                onLearnMoreClick={() => document.getElementById('recursos')?.scrollIntoView({ behavior: 'smooth' })}
+                onLearnMoreClick={() => document.getElementById('como-funciona')?.scrollIntoView({ behavior: 'smooth' })}
               />
             </div>
           </section>
@@ -186,6 +186,10 @@ export function AuthPage({ onAuthenticate, authError, isSubmitting }) {
             </p>
             <BankMarquee />
           </section>
+
+          <div id="como-funciona" className="scroll-mt-24">
+            <HowItWorksSection onStart={handleRegisterClick} />
+          </div>
 
           <div id="recursos" className="scroll-mt-24">
             <FeaturesSection />
@@ -207,18 +211,17 @@ export function AuthPage({ onAuthenticate, authError, isSubmitting }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="relative overflow-hidden rounded-[32px] bg-[linear-gradient(135deg,#059669,#0d9488_45%,#1e40af)] p-8 text-center text-white sm:p-14"
+            className="relative overflow-hidden rounded-[32px] bg-emerald-700 p-8 text-center text-white sm:p-14"
           >
-            <div className="auth-grid pointer-events-none absolute inset-0 opacity-30" />
             <div className="relative mx-auto max-w-2xl space-y-5">
               <h2 className="text-3xl font-bold sm:text-4xl">Comece a organizar seu dinheiro hoje</h2>
               <p className="text-white/80">Grátis para sempre no plano básico. Sem cartão de crédito.</p>
               <motion.button
                 type="button"
                 onClick={handleRegisterClick}
-                whileHover={{ y: -2, scale: 1.02 }}
+                whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                className="inline-flex h-13 items-center rounded-2xl bg-white px-7 text-sm font-semibold text-emerald-700 shadow-xl"
+                className="inline-flex h-13 w-full items-center justify-center rounded-2xl bg-white px-7 text-sm font-semibold text-emerald-700 shadow-xl sm:w-auto"
               >
                 Criar minha conta
               </motion.button>
@@ -275,7 +278,11 @@ export function AuthPage({ onAuthenticate, authError, isSubmitting }) {
           ) : null}
         </AnimatePresence>
 
-        <footer className="relative z-10 border-t border-slate-900/5 py-8 text-center text-xs text-slate-500 dark:border-white/5 dark:text-slate-500">
+        <footer className="relative z-10 border-t border-slate-900/5 px-4 py-8 text-center text-xs text-slate-500 dark:border-white/5 dark:text-slate-500">
+          <nav aria-label="Documentos legais" className="mb-3 flex justify-center gap-4 text-sm">
+            <Link to="/privacidade" className="hover:text-slate-900 hover:underline dark:hover:text-white">Política de Privacidade</Link>
+            <Link to="/termos" className="hover:text-slate-900 hover:underline dark:hover:text-white">Termos de Uso</Link>
+          </nav>
           © {new Date().getFullYear()} FinanceTrack. Nubank, PicPay, C6 Bank e Inter são marcas de seus respectivos donos.
         </footer>
       </div>

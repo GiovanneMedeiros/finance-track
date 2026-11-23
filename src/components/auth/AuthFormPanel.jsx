@@ -1,5 +1,6 @@
 import { forwardRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, CheckCircle2, KeyRound, Lock, Mail, MailCheck, ShieldCheck, User, UserPlus } from 'lucide-react'
 
 import { AuthField } from '@/components/auth/AuthField'
@@ -100,15 +101,7 @@ export const AuthFormPanel = forwardRef(function AuthFormPanel(
 
   return (
     <div ref={ref} className="relative">
-      {/* animated gradient border */}
-      <div
-        className={`form-border pointer-events-none absolute -inset-px rounded-[30px] transition-opacity duration-700 ${
-          highlight ? 'opacity-100' : 'opacity-60'
-        }`}
-      />
-      <div className="relative overflow-hidden rounded-[30px] bg-white/85 p-6 shadow-[0_40px_100px_-30px_rgba(15,23,42,0.35)] backdrop-blur-2xl dark:bg-slate-950/80 dark:shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)] sm:p-8">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-emerald-400/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 h-56 w-56 rounded-full bg-violet-500/15 blur-3xl" />
+      <div className={`relative overflow-hidden rounded-[30px] border bg-white p-6 transition-colors duration-500 dark:bg-slate-950 ${highlight ? 'border-emerald-500' : 'border-slate-900/10 dark:border-white/10'}  shadow-[0_40px_100px_-30px_rgba(15,23,42,0.35)] dark:shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)] sm:p-8`}>
 
         <AnimatePresence mode="wait" initial={false}>
           <MotionDiv
@@ -131,7 +124,7 @@ export const AuthFormPanel = forwardRef(function AuthFormPanel(
             ) : null}
 
             <div>
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#10b981,#0d9488)] text-white shadow-[0_12px_30px_-8px_rgba(16,185,129,0.7)]">
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-600 text-white">
                 <HeaderIcon size={20} />
               </div>
               <h2 className="mt-5 text-2xl font-bold text-slate-900 dark:text-white sm:text-[1.75rem]">{text.title}</h2>
@@ -239,15 +232,23 @@ export const AuthFormPanel = forwardRef(function AuthFormPanel(
                     disabled={isSubmitting}
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.98 }}
-                    className="group relative inline-flex h-13 w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#10b981,#0d9488)] text-sm font-semibold text-white shadow-[0_18px_40px_-12px_rgba(16,185,129,0.7)] disabled:cursor-not-allowed disabled:opacity-70"
+                    className="group relative inline-flex h-13 w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-emerald-600 hover:bg-emerald-700 transition-colors text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-70"
                   >
-                    <span className="btn-shine pointer-events-none absolute inset-0" />
                     {isSubmitting ? (
                       <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
                     ) : null}
                     {isSubmitting ? text.submitting : text.submit}
                     {!isSubmitting ? <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" /> : null}
                   </MotionButton>
+
+                  {mode === 'register' ? (
+                    <p className="text-center text-xs leading-5 text-slate-500 dark:text-slate-400">
+                      Ao criar a conta, você concorda com os{' '}
+                      <Link to="/termos" target="_blank" className="font-medium underline hover:text-slate-900 dark:hover:text-white">Termos de Uso</Link>
+                      {' '}e a{' '}
+                      <Link to="/privacidade" target="_blank" className="font-medium underline hover:text-slate-900 dark:hover:text-white">Política de Privacidade</Link>.
+                    </p>
+                  ) : null}
 
                   {mode === 'login' ? (
                     <p className="pt-1 text-center text-sm text-slate-500 dark:text-slate-400">

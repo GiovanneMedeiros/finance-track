@@ -57,25 +57,25 @@ const features = [
     icon: FileUp,
     title: 'Importe extratos em CSV',
     text: 'Envie o CSV exportado do banco, confira a prévia e salve só os lançamentos válidos.',
-    color: 'from-emerald-500 to-teal-500',
+    color: 'bg-emerald-600',
   },
   {
     icon: CreditCard,
     title: 'Todos os cartões juntos',
     text: 'Limites, vencimentos e faturas de todos os bancos lado a lado, sem abrir cinco apps.',
-    color: 'from-violet-500 to-fuchsia-500',
+    color: 'bg-violet-600',
   },
   {
     icon: PieChart,
     title: 'Para onde vai seu dinheiro',
     text: 'Gráficos por categoria e por mês mostram exatamente onde dá para economizar.',
-    color: 'from-sky-500 to-blue-600',
+    color: 'bg-sky-600',
   },
   {
     icon: Target,
     title: 'Metas que se cumprem',
     text: 'Defina objetivos, acompanhe o progresso e receba alertas antes de estourar o orçamento.',
-    color: 'from-orange-500 to-amber-500',
+    color: 'bg-orange-500',
   },
 ]
 
@@ -110,8 +110,7 @@ export function FeaturesSection() {
               whileHover={{ y: -6 }}
               className="group relative overflow-hidden rounded-3xl border border-slate-900/8 bg-white/60 p-6 backdrop-blur transition-shadow hover:shadow-[0_24px_60px_-20px_rgba(15,23,42,0.25)] dark:border-white/8 dark:bg-white/[0.03] dark:hover:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)]"
             >
-              <div className={`absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br ${feature.color} opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-30`} />
-              <div className={`relative inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${feature.color} text-white shadow-lg`}>
+              <div className={`relative inline-flex h-12 w-12 items-center justify-center rounded-2xl ${feature.color} text-white`}>
                 <Icon size={22} />
               </div>
               <h3 className="relative mt-5 text-lg font-semibold text-slate-900 dark:text-white">{feature.title}</h3>
@@ -187,7 +186,7 @@ export function DashboardPreview() {
                   transition={{ duration: 0.8, delay: 0.2 + index * 0.05, ease: [0.16, 1, 0.3, 1] }}
                   className={`w-full rounded-t-lg ${
                     index === 10
-                      ? 'bg-[linear-gradient(180deg,#34d399,#0d9488)] shadow-[0_0_20px_rgba(52,211,153,0.5)]'
+                      ? 'bg-emerald-500'
                       : 'bg-slate-900/10 dark:bg-white/10'
                   }`}
                 />
@@ -271,13 +270,12 @@ export function PricingSection({ onSelectPlan }) {
             transition={{ duration: 0.5, delay: index * 0.1 }}
             className={`relative flex flex-col overflow-hidden rounded-[28px] p-7 sm:p-8 ${
               plan.highlight
-                ? 'bg-slate-900 text-white shadow-[0_40px_90px_-30px_rgba(16,185,129,0.55)] dark:bg-white/[0.06] dark:ring-1 dark:ring-emerald-400/40'
+                ? 'bg-slate-900 text-white shadow-xl dark:bg-white/[0.06] dark:ring-1 dark:ring-emerald-400/40'
                 : 'border border-slate-900/8 bg-white/60 backdrop-blur dark:border-white/8 dark:bg-white/[0.03]'
             }`}
           >
             {plan.highlight ? (
               <>
-                <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-emerald-500/30 blur-3xl" />
                 <span className="absolute right-6 top-6 inline-flex items-center gap-1 rounded-full bg-emerald-400/15 px-3 py-1 text-xs font-semibold text-emerald-300">
                   <Sparkles size={12} />
                   Mais completo
@@ -310,7 +308,7 @@ export function PricingSection({ onSelectPlan }) {
               whileTap={{ scale: 0.98 }}
               className={`relative mt-8 inline-flex h-12 w-full items-center justify-center rounded-2xl text-sm font-semibold transition ${
                 plan.highlight
-                  ? 'bg-[linear-gradient(135deg,#10b981,#0d9488)] text-white shadow-[0_18px_40px_-12px_rgba(16,185,129,0.7)]'
+                  ? 'bg-emerald-600 hover:bg-emerald-700 transition-colors text-white'
                   : 'border border-slate-900/10 bg-white text-slate-900 hover:bg-slate-50 dark:border-white/10 dark:bg-white/[0.06] dark:text-white dark:hover:bg-white/[0.1]'
               }`}
             >
@@ -349,7 +347,6 @@ const securityItems = [
 export function SecuritySection() {
   return (
     <section className="relative overflow-hidden rounded-[32px] border border-slate-900/8 bg-white/60 p-6 backdrop-blur-xl dark:border-white/8 dark:bg-white/[0.03] sm:p-10 lg:p-12">
-      <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-emerald-400/15 blur-3xl" />
       <div className="relative grid gap-10 lg:grid-cols-[0.9fr_1.4fr] lg:items-center">
         <MotionDiv
           initial={{ opacity: 0, x: -24 }}
@@ -358,7 +355,7 @@ export function SecuritySection() {
           transition={{ duration: 0.6 }}
           className="space-y-4"
         >
-          <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#10b981,#0d9488)] text-white shadow-[0_14px_34px_-10px_rgba(16,185,129,0.7)]">
+          <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-600 text-white">
             <EyeOff size={24} />
           </span>
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-600 dark:text-emerald-400">Segurança</p>
@@ -389,6 +386,92 @@ export function SecuritySection() {
           })}
         </div>
       </div>
+    </section>
+  )
+}
+
+const howItWorksSteps = [
+  {
+    title: 'Crie sua conta grátis',
+    text: 'Leva menos de um minuto e não pede cartão de crédito.',
+  },
+  {
+    title: 'Cadastre cartões e lance seus gastos',
+    text: 'Adicione os cartões de qualquer banco e registre cada compra na hora, ou importe o extrato em CSV com até 500 linhas.',
+  },
+  {
+    title: 'Veja para onde vai o seu dinheiro',
+    text: 'Os gastos são separados por categoria e por cartão, e você acompanha o mês em gráficos simples.',
+  },
+]
+
+export function HowItWorksSection({ onStart }) {
+  return (
+    <section className="grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+      <MotionDiv
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-80px' }}
+        transition={{ duration: 0.6 }}
+        className="relative mx-auto w-full max-w-md lg:max-w-none"
+      >
+        <div className="aspect-[4/3] overflow-hidden rounded-[28px] bg-slate-200 dark:bg-slate-800 sm:aspect-square lg:aspect-[4/5]">
+          <img
+            src="/hero-person.jpg"
+            alt="Homem sorrindo enquanto confere os gastos no celular"
+            width="720"
+            height="900"
+            loading="lazy"
+            className="h-full w-full object-cover object-[50%_30%]"
+          />
+        </div>
+        <div className="absolute bottom-6 left-6 hidden items-center gap-3 rounded-2xl border border-slate-900/5 bg-white/95 p-3.5 shadow-lg dark:border-white/10 dark:bg-slate-900/95 sm:flex sm:max-w-[300px]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white">
+            <Check size={18} />
+          </span>
+          <div>
+            <p className="text-sm font-semibold text-slate-900 dark:text-white">Plano Grátis para sempre</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Premium só se você quiser, por R$ 29,90/mês</p>
+          </div>
+        </div>
+      </MotionDiv>
+
+      <MotionDiv
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-80px' }}
+        transition={{ duration: 0.6, delay: 0.1 }}
+      >
+        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-600 dark:text-emerald-400">Como funciona</p>
+        <h2 className="mt-3 text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl">
+          Saia da planilha em três passos
+        </h2>
+        <p className="mt-4 max-w-xl text-slate-600 dark:text-slate-400">
+          Feito para quem quer saber quanto já gastou no cartão antes da fatura chegar, sem precisar entender de finanças.
+        </p>
+
+        <ol className="mt-8 space-y-6">
+          {howItWorksSteps.map((step, index) => (
+            <li key={step.title} className="flex gap-4">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-emerald-600 font-display text-base font-bold text-emerald-700 dark:border-emerald-400 dark:text-emerald-300">
+                {index + 1}
+              </span>
+              <div className="pt-1.5">
+                <h3 className="font-semibold text-slate-900 dark:text-white">{step.title}</h3>
+                <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-400">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <button
+          type="button"
+          onClick={onStart}
+          className="mt-8 inline-flex h-12 w-full items-center justify-center rounded-2xl bg-emerald-600 px-6 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 sm:w-auto"
+        >
+          Criar conta grátis
+        </button>
+      </MotionDiv>
     </section>
   )
 }

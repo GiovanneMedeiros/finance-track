@@ -5,6 +5,7 @@ import { useSupabaseAuth } from '@/hooks/useSupabaseAuth'
 import { translateAuthError } from '@/utils/authErrors'
 import { isSupabaseConfigured } from '@/services/supabaseClient'
 import { FinanceAIFloatingButton } from '@/components/financeAI/FinanceAIFloatingButton'
+import { AnalyticsConsent } from '@/components/ui/AnalyticsConsent'
 
 const AuthPage = lazy(() => import('@/pages/AuthPage').then((module) => ({ default: module.AuthPage })))
 const DashboardPage = lazy(() => import('@/pages/DashboardPage').then((module) => ({ default: module.DashboardPage })))
@@ -18,6 +19,8 @@ const ReportsPage = lazy(() => import('@/pages/ReportsPage').then((module) => ({
 const ImportsPage = lazy(() => import('@/pages/ImportsPage').then((module) => ({ default: module.ImportsPage })))
 const FinanceAIPage = lazy(() => import('@/pages/FinanceAIPage').then((module) => ({ default: module.FinanceAIPage })))
 const SettingsPage = lazy(() => import('@/pages/SettingsPage').then((module) => ({ default: module.SettingsPage })))
+const PrivacyPage = lazy(() => import('@/pages/LegalPage').then((module) => ({ default: module.PrivacyPage })))
+const TermsPage = lazy(() => import('@/pages/LegalPage').then((module) => ({ default: module.TermsPage })))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })))
 
 function PageLoading() {
@@ -78,12 +81,22 @@ function App() {
     return (
       <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Suspense fallback={<PageLoading />}>
-          <AuthPage
-            onAuthenticate={handleAuthenticate}
-            authError={translateAuthError(authError)}
-            isSubmitting={isSubmitting}
-          />
+          <Routes>
+            <Route path="/privacidade" element={<PrivacyPage />} />
+            <Route path="/termos" element={<TermsPage />} />
+            <Route
+              path="*"
+              element={
+                <AuthPage
+                  onAuthenticate={handleAuthenticate}
+                  authError={translateAuthError(authError)}
+                  isSubmitting={isSubmitting}
+                />
+              }
+            />
+          </Routes>
         </Suspense>
+        <AnalyticsConsent />
       </BrowserRouter>
     )
   }
@@ -103,10 +116,13 @@ function App() {
           <Route path="/imports" element={<ImportsPage onSignOut={signOut} />} />
           <Route path="/finance-ai" element={<FinanceAIPage onSignOut={signOut} />} />
           <Route path="/settings" element={<SettingsPage onSignOut={signOut} />} />
+          <Route path="/privacidade" element={<PrivacyPage />} />
+          <Route path="/termos" element={<TermsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
       <FinanceAIFloatingButton />
+      <AnalyticsConsent />
     </BrowserRouter>
   )
 }

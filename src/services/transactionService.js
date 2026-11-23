@@ -1,3 +1,4 @@
+import { trackActivation } from '@/services/analytics'
 import { supabase } from '@/services/supabaseClient'
 
 export const transactionService = {
@@ -28,6 +29,7 @@ export const transactionService = {
       .from('transactions')
       .insert(payload)
       .select()
+    if (!error) trackActivation(transaction.user_id)
     return { data: data?.[0] ?? null, error }
   },
 
@@ -49,6 +51,7 @@ export const transactionService = {
       .insert(payload)
       .select()
 
+    if (!error && payload.length > 0) trackActivation(payload[0].user_id)
     return { data: data ?? [], error }
   },
 

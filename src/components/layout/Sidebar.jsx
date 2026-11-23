@@ -1,4 +1,4 @@
-import { createElement } from 'react'
+import { createElement, useEffect, useState } from 'react'
 import {
   ArrowDownLeft,
   ArrowUpDown,
@@ -16,6 +16,8 @@ import {
   Tag,
   Target,
   Wallet,
+  Menu,
+  X,
 } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 
@@ -54,10 +56,11 @@ const navGroups = [
   },
 ]
 
-function NavItem({ label, icon, path, premium }) {
+function NavItem({ label, icon, path, premium, onNavigate }) {
   return (
     <NavLink
       to={path}
+      onClick={onNavigate}
       className={({ isActive }) => [
         'group flex w-full items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium transition-all duration-200',
         isActive
@@ -86,7 +89,7 @@ function NavItem({ label, icon, path, premium }) {
   )
 }
 
-function NavGroup({ title, items }) {
+function NavGroup({ title, items, onNavigate }) {
   return (
     <div>
       <p className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--text-secondary)]/60">
@@ -94,7 +97,7 @@ function NavGroup({ title, items }) {
       </p>
       <div className="flex flex-col gap-0.5">
         {items.map((item) => (
-          <NavItem key={item.label} {...item} />
+          <NavItem key={item.label} {...item} onNavigate={onNavigate} />
         ))}
       </div>
     </div>
@@ -127,21 +130,79 @@ function SidebarView({ balanceLabel, formattedIncome, formattedExpense, onOpenMo
   const goalPercent = goalTarget > 0 ? Math.min(Math.round((goalCurrent / goalTarget) * 100), 100) : 0
   const goalTargetLabel = goalTarget.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
   const goalCurrentLabel = goalCurrent.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+  const [menuOpen, setMenuOpen] = useState(false)
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = previous
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [menuOpen])
 
   return (
-    <aside className="panel-strong flex w-full flex-col border-emerald-400/15 p-4 transition-colors duration-300 sm:p-5 lg:sticky lg:top-5 lg:min-h-full lg:w-[270px] lg:p-4">
+    <>
+    {/* ── Barra compacta do celular ── */}
+    <div className="panel-strong flex items-center gap-3 border-emerald-400/15 px-3 py-2.5 lg:hidden">
+      <img src="/finance-track-icon.png" alt="" aria-hidden="true" className="h-9 w-9 shrink-0" />
+      <div className="min-w-0 flex-1">
+        <p className="text-[10px] uppercase tracking-[0.18em] text-[var(--text-secondary)]">Saldo</p>
+        <p className="truncate text-base font-semibold text-slate-950 dark:text-white">{balanceLabel}</p>
+      </div>
+      <button
+        type="button"
+        onClick={() => setMenuOpen(true)}
+        aria-label="Abrir menu"
+        aria-expanded={menuOpen}
+        aria-controls="app-sidebar"
+        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-900/10 text-slate-700 dark:border-white/10 dark:text-slate-200"
+      >
+        <Menu size={20} />
+      </button>
+    </div>
+
+    {menuOpen ? (
+      <div
+        aria-hidden="true"
+        onClick={() => setMenuOpen(false)}
+        className="fixed inset-0 z-[60] bg-slate-950/50 backdrop-blur-sm lg:hidden"
+      />
+    ) : null}
+
+    <aside
+      id="app-sidebar"
+      className={[
+        'panel-strong flex flex-col border-emerald-400/15 p-4 transition-[transform,colors] duration-300 [&>*]:shrink-0',
+        'fixed inset-y-0 left-0 z-[70] w-[86%] max-w-[320px] overflow-y-auto rounded-l-none',
+        menuOpen ? 'translate-x-0' : '-translate-x-full',
+        'lg:z-auto lg:w-[270px] lg:max-w-none lg:translate-x-0 lg:overflow-visible lg:rounded-l-[28px] lg:sticky lg:top-5 lg:min-h-full',
+      ].join(' ')}
+    >
       {/* ── Brand ── */}
       <div className="flex items-center gap-3 px-1">
         <img
-          src="/finance-track-mark.svg"
+          src="/finance-track-icon.png"
           alt=""
           aria-hidden="true"
-          className="h-10 w-10 shrink-0 drop-shadow-[0_4px_12px_rgba(20,184,166,0.3)]"
+          className="h-10 w-10 shrink-0 drop-shadow-[0_4px_12px_rgba(34,197,94,0.3)]"
         />
         <div className="min-w-0">
           <p className="text-[13px] font-semibold text-slate-950 dark:text-white">FinanceTrack</p>
           <p className="text-[10px] text-[var(--text-secondary)]">Controle com clareza</p>
         </div>
+        <button
+          type="button"
+          onClick={() => setMenuOpen(false)}
+          aria-label="Fechar menu"
+          className="ml-auto inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-900/5 dark:hover:bg-white/10 lg:hidden"
+        >
+          <X size={18} />
+        </button>
       </div>
 
       {/* ── Divider ── */}
@@ -170,7 +231,7 @@ function SidebarView({ balanceLabel, formattedIncome, formattedExpense, onOpenMo
             type="button"
             onClick={onEditBalance}
             aria-label="Editar saldo"
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/[0.08] text-slate-400 opacity-0 transition-all duration-200 hover:bg-white/[0.14] hover:text-emerald-300 group-hover/balance:opacity-100"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/[0.08] text-slate-400 transition-all duration-200 hover:bg-white/[0.14] hover:text-emerald-300 lg:opacity-0 lg:group-hover/balance:opacity-100"
           >
             <Pencil size={12} />
           </button> : null}
@@ -193,9 +254,9 @@ function SidebarView({ balanceLabel, formattedIncome, formattedExpense, onOpenMo
       </div>
 
       {/* ── Navigation ── */}
-      <nav className="mt-4 flex flex-col gap-4 overflow-x-auto pb-1 lg:overflow-visible">
+      <nav className="mt-4 flex flex-col gap-4 pb-1">
         {navGroups.map((group) => (
-          <NavGroup key={group.title} {...group} />
+          <NavGroup key={group.title} {...group} onNavigate={() => setMenuOpen(false)} />
         ))}
       </nav>
 
@@ -226,7 +287,7 @@ function SidebarView({ balanceLabel, formattedIncome, formattedExpense, onOpenMo
             type="button"
             onClick={onEditGoal}
             aria-label="Editar meta"
-            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white/[0.06] text-slate-400 opacity-0 transition-all duration-200 hover:bg-white/[0.12] hover:text-emerald-300 group-hover/goal:opacity-100"
+            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white/[0.06] text-slate-400 transition-all duration-200 hover:bg-white/[0.12] hover:text-emerald-300 lg:opacity-0 lg:group-hover/goal:opacity-100"
           >
             <Pencil size={10} />
           </button> : null}
@@ -250,7 +311,8 @@ function SidebarView({ balanceLabel, formattedIncome, formattedExpense, onOpenMo
       </div> : null}
 
       {/* ── CTA ── */}
-      {onOpenModal ? <Button className="mt-3 w-full" onClick={onOpenModal}>Adicionar transação</Button> : null}
+      {onOpenModal ? <Button className="mt-3 w-full" onClick={() => { setMenuOpen(false); onOpenModal() }}>Adicionar transação</Button> : null}
     </aside>
+    </>
   )
 }

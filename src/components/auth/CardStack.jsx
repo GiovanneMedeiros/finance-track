@@ -79,16 +79,6 @@ export function CardStack() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={handleLeave}
     >
-      {/* glow tinted by the active card */}
-      <MotionDiv
-        key={activeCard.id}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[80px] sm:h-[340px] sm:w-[340px]"
-        style={{ background: activeCard.background, opacity: 0.55 }}
-      />
-
       <MotionDiv
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
         className="absolute inset-0 flex items-center justify-center"
@@ -123,7 +113,7 @@ export function CardStack() {
       </MotionDiv>
 
       {/* Floating widgets */}
-      <FloatingWidget className="-left-2 top-2 sm:-left-6 sm:top-4" delay={0.6}>
+      <FloatingWidget className="-left-6 top-4 hidden sm:block" delay={0.6}>
         <div className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
           Saldo disponível <Eye size={12} />
         </div>
@@ -186,19 +176,24 @@ export function CardStack() {
       </FloatingWidget>
 
       {/* dots */}
-      <div className="absolute -bottom-8 left-1/2 flex -translate-x-1/2 gap-2">
+      <div className="absolute -bottom-11 left-1/2 flex -translate-x-1/2">
         {bankCards.map((card, index) => (
           <button
             key={card.id}
             type="button"
             aria-label={`Mostrar cartão ${card.bank}`}
+            aria-pressed={index === active}
             onClick={() => setActive(index)}
-            className="h-1.5 rounded-full transition-all duration-500"
-            style={{
-              width: index === active ? 28 : 8,
-              background: index === active ? card.background : 'rgba(148,163,184,0.4)',
-            }}
-          />
+            className="flex h-8 min-w-8 items-center justify-center px-1"
+          >
+            <span
+              className="block h-1.5 rounded-full transition-all duration-500"
+              style={{
+                width: index === active ? 28 : 8,
+                background: index === active ? card.background : 'rgba(148,163,184,0.4)',
+              }}
+            />
+          </button>
         ))}
       </div>
     </div>

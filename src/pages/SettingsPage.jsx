@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { KeyRound, UserRound } from 'lucide-react'
+import { KeyRound, Trash2, UserRound } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 import { AppShell } from '@/app/AppShell'
 import { Header } from '@/components/layout/Header'
@@ -10,6 +11,7 @@ import { Input } from '@/components/ui/Input'
 import { PremiumBadge } from '@/components/ui/PremiumBadge'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { useUserPlan } from '@/hooks/useUserPlan'
+import { deleteAccount } from '@/services/accountService'
 import { supabase } from '@/services/supabaseClient'
 import { formatLongDate } from '@/utils/formatters'
 
@@ -22,6 +24,8 @@ export function SettingsPage({ onSignOut }) {
   const [savingPassword, setSavingPassword] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+  const [deleteWord, setDeleteWord] = useState('')
+  const [deleting, setDeleting] = useState(false)
 
   const displayName = profile?.full_name || user?.user_metadata?.full_name || ''
 
@@ -75,6 +79,24 @@ export function SettingsPage({ onSignOut }) {
     }
   }
 
+  const handleDeleteAccount = async (event) => {
+    event.preventDefault()
+    if (deleteWord.trim().toUpperCase() !== 'EXCLUIR') {
+      setError('Digite EXCLUIR para confirmar.')
+      return
+    }
+    setDeleting(true)
+    setMessage('')
+    setError('')
+    try {
+      await deleteAccount()
+      window.location.assign('/')
+    } catch (deleteError) {
+      setError(deleteError.message || 'Não foi possível excluir a conta.')
+      setDeleting(false)
+    }
+  }
+
   return (
     <AppShell
       sidebar={<Sidebar plan={profile?.plan} isPremium={isPremium} monthlyGoal={null} />}
@@ -108,6 +130,41 @@ export function SettingsPage({ onSignOut }) {
             </form>
           </Card>
         </div>
+
+        <Card className="border-rose-300/40 p-5 sm:p-6 dark:border-rose-400/20">
+          <div className="mb-4 flex items-center gap-3">
+            <span className="rounded-xl bg-rose-500/10 p-2.5 text-rose-600 dark:text-rose-300"><Trash2 size={18} /></span>
+            <div>
+              <h2 className="font-semibold">Excluir conta</h2>
+              <p className="text-sm text-[var(--text-secondary)]">Apaga a conta e todos os seus dados de forma permanente.</p>
+            </div>
+          </div>
+          <div className="space-y-2 text-sm text-[var(--text-secondary)]">
+            <p>Transações, cartões, faturas, metas, orçamentos e conversas do Finance AI serão apagados e não poderão ser recuperados.</p>
+            {isPremium ? (
+              <p className="font-medium text-amber-700 dark:text-amber-300">
+                Você tem o Premium ativo. Excluir a conta não cancela a cobrança na Cakto: cancele a assinatura pelo link enviado pela Cakto antes de continuar.
+              </p>
+            ) : null}
+            <p>
+              Saiba mais na <Link to="/privacidade" className="underline">Política de Privacidade</Link>.
+            </p>
+          </div>
+          <form className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end" onSubmit={handleDeleteAccount}>
+            <div className="sm:w-64">
+              <Input
+                label="Digite EXCLUIR para confirmar"
+                value={deleteWord}
+                onChange={(event) => setDeleteWord(event.target.value)}
+                autoComplete="off"
+                required
+              />
+            </div>
+            <Button type="submit" variant="danger" disabled={deleting || deleteWord.trim().toUpperCase() !== 'EXCLUIR'}>
+              {deleting ? 'Excluindo...' : 'Excluir minha conta'}
+            </Button>
+          </form>
+        </Card>
       </div>
     </AppShell>
   )

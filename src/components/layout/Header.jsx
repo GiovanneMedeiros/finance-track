@@ -10,7 +10,7 @@ export function Header({ currentDateLabel, transactionCount, onOpenModal, onOpen
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         {/* ── Left: title ── */}
         <div className="min-w-0 shrink space-y-2">
-          <div className="inline-flex items-center gap-2 rounded-full border border-slate-900/10 bg-slate-900/[0.04] px-3 py-1 text-[11px] uppercase tracking-[0.26em] text-emerald-700 transition-colors duration-300 dark:border-white/10 dark:bg-white/[0.04] dark:text-emerald-200/75">
+          <div className="hidden items-center gap-2 rounded-full border border-slate-900/10 bg-slate-900/[0.04] px-3 py-1 text-[11px] sm:inline-flex uppercase tracking-[0.26em] text-emerald-700 transition-colors duration-300 dark:border-white/10 dark:bg-white/[0.04] dark:text-emerald-200/75">
             <Sparkles size={13} />
             Visao financeira
           </div>

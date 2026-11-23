@@ -17,3 +17,6 @@ verify_jwt = true
 
 [functions.cakto-webhook]
 verify_jwt = false
+
+[functions.delete-account]
+verify_jwt = true

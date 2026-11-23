@@ -1,3 +1,4 @@
+import { trackCheckoutStarted } from '@/services/analytics'
 import { supabase } from '@/services/supabaseClient'
 
 // Pede ao servidor um link de checkout da Cakto vinculado ao usuário logado
@@ -25,5 +26,6 @@ export async function startPremiumCheckout() {
     throw new Error('A Cakto não retornou um link de checkout válido.')
   }
 
+  await trackCheckoutStarted()
   window.location.assign(data.checkoutUrl)
 }

@@ -78,7 +78,7 @@ export function AuthHeroPanel({ onStartClick, onLearnMoreClick }) {
           transition={{ duration: 0.5 }}
           className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 py-1 pl-1 pr-3 text-xs font-medium text-emerald-700 dark:text-emerald-300"
         >
-          <span className="rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+          <span className="rounded-full bg-emerald-700 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
             Novo
           </span>
           Premium com Pix ou cartão de crédito
@@ -93,7 +93,7 @@ export function AuthHeroPanel({ onStartClick, onLearnMoreClick }) {
           <h1 className="text-[2.6rem] font-bold leading-[1.02] text-slate-900 dark:text-white sm:text-6xl xl:text-[4.1rem]">
             Todos os seus cartões.
             <br />
-            <span className="bg-[linear-gradient(90deg,#10b981,#14b8a6,#3b82f6)] bg-clip-text text-transparent">
+            <span className="text-emerald-600 dark:text-emerald-400">
               Um só painel.
             </span>
           </h1>
@@ -120,9 +120,8 @@ export function AuthHeroPanel({ onStartClick, onLearnMoreClick }) {
             onClick={onStartClick}
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
-            className="group relative inline-flex h-13 items-center justify-center gap-2 overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#10b981,#14b8a6)] px-6 text-sm font-semibold text-white shadow-[0_18px_40px_-10px_rgba(16,185,129,0.6)]"
+            className="group relative inline-flex h-13 items-center justify-center gap-2 overflow-hidden rounded-2xl bg-emerald-600 hover:bg-emerald-700 transition-colors px-6 text-sm font-semibold text-white"
           >
-            <span className="btn-shine pointer-events-none absolute inset-0" />
             Começar grátis
             <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
           </motion.button>

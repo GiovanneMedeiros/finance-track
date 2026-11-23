@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 
+import { getAttribution, trackSignUp } from '@/services/analytics'
+import { toSignupMetadata } from '@/services/attribution'
 import { supabase } from '@/services/supabaseClient'
 
 export function useSupabaseAuth() {
@@ -66,12 +68,21 @@ export function useSupabaseAuth() {
     const { data, error: signUpError } = await supabase.auth.signUp({
       email,
       password,
-      options: name ? { data: { full_name: name } } : undefined,
+      options: {
+        // O link de confirmação volta para o site de onde a pessoa se cadastrou.
+        emailRedirectTo: window.location.origin,
+        data: {
+          ...(name ? { full_name: name } : {}),
+          ...toSignupMetadata(getAttribution()),
+        },
+      },
     })
 
     if (signUpError) {
       return { error: signUpError }
     }
+
+    trackSignUp()
 
     // With email confirmation enabled Supabase returns a user but no session:
     // the account exists but the person must confirm before signing in.
