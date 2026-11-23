@@ -104,7 +104,8 @@ function NavGroup({ title, items, onNavigate }) {
   )
 }
 
-// Páginas que não informam o saldo recebem o resumo real da conta.
+// O saldo, as receitas e as despesas da barra lateral vêm sempre do resumo
+// compartilhado, para o número do canto superior ser igual em todas as páginas.
 function SidebarWithSummary(props) {
   const { summary } = useTransactions()
   const { customBalance } = useCustomBalance()
@@ -120,8 +121,7 @@ function SidebarWithSummary(props) {
 }
 
 export function Sidebar(props) {
-  if (props.balanceLabel === undefined) return <SidebarWithSummary {...props} />
-  return <SidebarView {...props} />
+  return <SidebarWithSummary {...props} />
 }
 
 function SidebarView({ balanceLabel, formattedIncome, formattedExpense, onOpenModal, onEditBalance, monthlyGoal, onEditGoal, isPremium, onOpenPremium }) {

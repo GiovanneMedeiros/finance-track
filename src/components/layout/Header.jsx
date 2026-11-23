@@ -3,8 +3,12 @@ import { FileUp, LogOut, Plus, Sparkles } from 'lucide-react'
 
 import { Button } from '@/components/ui/Button'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
+import { useTransactions } from '@/hooks/useTransactions'
 
-export function Header({ currentDateLabel, transactionCount, onOpenModal, onOpenInvoice, onSignOut }) {
+export function Header({ currentDateLabel, onOpenModal, onOpenInvoice, onSignOut }) {
+  // Contagem real e compartilhada, igual em todas as páginas.
+  const { transactions } = useTransactions()
+  const transactionCount = transactions.length
   return (
     <header className="panel border-slate-900/10 px-5 py-4 transition-colors duration-300 dark:border-white/10 sm:px-6 sm:py-5">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -20,7 +24,7 @@ export function Header({ currentDateLabel, transactionCount, onOpenModal, onOpen
               Painel financeiro
             </h2>
             <p className="mt-1 text-[13px] text-[var(--text-secondary)]">
-              {currentDateLabel} · {transactionCount} transacoes registradas.
+              {currentDateLabel} · {transactionCount} {transactionCount === 1 ? 'transação registrada' : 'transações registradas'}.
             </p>
           </div>
         </div>

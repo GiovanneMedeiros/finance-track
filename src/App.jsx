@@ -6,6 +6,7 @@ import { translateAuthError } from '@/utils/authErrors'
 import { isSupabaseConfigured } from '@/services/supabaseClient'
 import { FinanceAIFloatingButton } from '@/components/financeAI/FinanceAIFloatingButton'
 import { AnalyticsConsent } from '@/components/ui/AnalyticsConsent'
+import { FinanceDataProvider } from '@/context/FinanceDataProvider'
 
 const AuthPage = lazy(() => import('@/pages/AuthPage').then((module) => ({ default: module.AuthPage })))
 const DashboardPage = lazy(() => import('@/pages/DashboardPage').then((module) => ({ default: module.DashboardPage })))
@@ -103,6 +104,7 @@ function App() {
 
   return (
     <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <FinanceDataProvider key={user.id}>
       <Suspense fallback={<PageLoading />}>
         <Routes>
           <Route path="/" element={<DashboardPage onSignOut={signOut} />} />
@@ -122,6 +124,7 @@ function App() {
         </Routes>
       </Suspense>
       <FinanceAIFloatingButton />
+      </FinanceDataProvider>
       <AnalyticsConsent />
     </BrowserRouter>
   )
