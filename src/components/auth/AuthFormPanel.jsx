@@ -66,6 +66,7 @@ export const AuthFormPanel = forwardRef(function AuthFormPanel(
   const [values, setValues] = useState(emptyValues)
   const [fieldErrors, setFieldErrors] = useState({})
   const [result, setResult] = useState(null)
+  const [acceptedLegal, setAcceptedLegal] = useState(false)
 
   const text = copy[mode]
   const HeaderIcon = text.icon
@@ -74,6 +75,7 @@ export const AuthFormPanel = forwardRef(function AuthFormPanel(
   const changeMode = (nextMode) => {
     setFieldErrors({})
     setResult(null)
+    setAcceptedLegal(false)
     setValues((current) => ({ ...current, password: '', confirmPassword: '' }))
     onModeChange(nextMode)
   }
@@ -88,6 +90,7 @@ export const AuthFormPanel = forwardRef(function AuthFormPanel(
   const handleSubmit = async (event) => {
     event.preventDefault()
     const errors = validate(mode, values)
+    if (mode === 'register' && !acceptedLegal) errors.legal = 'Aceite os Termos de Uso e a Política de Privacidade para continuar.'
     setFieldErrors(errors)
     if (Object.keys(errors).length > 0) return
 
@@ -161,6 +164,29 @@ export const AuthFormPanel = forwardRef(function AuthFormPanel(
                     onChange={updateField('name')}
                     error={fieldErrors.name}
                   />
+                ) : null}
+
+                {mode === 'register' ? (
+                  <div>
+                    <label className="flex items-start gap-2.5 text-xs leading-5 text-slate-600 dark:text-slate-400">
+                      <input
+                        type="checkbox"
+                        checked={acceptedLegal}
+                        onChange={(event) => {
+                          setAcceptedLegal(event.target.checked)
+                          setFieldErrors((current) => ({ ...current, legal: undefined }))
+                        }}
+                        className="mt-1 h-4 w-4 shrink-0 accent-emerald-600"
+                      />
+                      <span>
+                        Li e aceito os{' '}
+                        <Link to="/termos" target="_blank" className="font-medium underline">Termos de Uso</Link>
+                        {' '}e a{' '}
+                        <Link to="/privacidade" target="_blank" className="font-medium underline">Política de Privacidade</Link>.
+                      </span>
+                    </label>
+                    {fieldErrors.legal ? <p role="alert" className="mt-1 text-xs text-rose-600">{fieldErrors.legal}</p> : null}
+                  </div>
                 ) : null}
 
                 <AuthField
@@ -240,15 +266,6 @@ export const AuthFormPanel = forwardRef(function AuthFormPanel(
                     {isSubmitting ? text.submitting : text.submit}
                     {!isSubmitting ? <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" /> : null}
                   </MotionButton>
-
-                  {mode === 'register' ? (
-                    <p className="text-center text-xs leading-5 text-slate-500 dark:text-slate-400">
-                      Ao criar a conta, você concorda com os{' '}
-                      <Link to="/termos" target="_blank" className="font-medium underline hover:text-slate-900 dark:hover:text-white">Termos de Uso</Link>
-                      {' '}e a{' '}
-                      <Link to="/privacidade" target="_blank" className="font-medium underline hover:text-slate-900 dark:hover:text-white">Política de Privacidade</Link>.
-                    </p>
-                  ) : null}
 
                   {mode === 'login' ? (
                     <p className="pt-1 text-center text-sm text-slate-500 dark:text-slate-400">

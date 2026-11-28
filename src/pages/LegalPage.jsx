@@ -5,7 +5,7 @@ import { analyticsEnabled, resetConsent } from '@/services/analytics'
 
 const CONTACT_EMAIL = 'financetrack.suporte@gmail.com'
 const CONTROLLER = 'Giovanne Medeiros da Silva'
-const UPDATED_AT = '22 de novembro de 2026'
+const UPDATED_AT = '28 de novembro de 2026'
 
 function LegalLayout({ title, children }) {
   return (
