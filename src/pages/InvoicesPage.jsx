@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Input } from '@/components/ui/Input'
+import { MoneyInput } from '@/components/ui/MoneyInput'
 import { Modal } from '@/components/ui/Modal'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { useCards } from '@/hooks/useCards'
@@ -172,7 +173,7 @@ export function InvoicesPage({ onSignOut }) {
           <div className="grid gap-4 sm:grid-cols-2">
             <Input label="Mês de referência" type="date" value={form.reference_month} onChange={(event) => setForm((current) => ({ ...current, reference_month: `${event.target.value.slice(0, 7)}-01` }))} required />
             <Input label="Vencimento" type="date" value={form.due_date} onChange={(event) => setForm((current) => ({ ...current, due_date: event.target.value }))} required />
-            <Input label="Valor (R$)" type="number" min="0" step="0.01" value={form.amount} onChange={(event) => setForm((current) => ({ ...current, amount: event.target.value }))} required />
+            <MoneyInput label="Valor (R$)" value={form.amount} onChange={(event) => setForm((current) => ({ ...current, amount: event.target.value }))} required />
             <Input label="Status" as="select" value={form.status} options={[{ value: 'open', label: 'Em aberto' }, { value: 'paid', label: 'Paga' }]} onChange={(event) => setForm((current) => ({ ...current, status: event.target.value }))} />
           </div>
           {formError ? <p role="alert" className="text-sm text-rose-600">{formError}</p> : null}

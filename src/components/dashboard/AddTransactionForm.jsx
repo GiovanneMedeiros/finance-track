@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { CATEGORIES } from '@/constants/categories'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
+import { MoneyInput } from '@/components/ui/MoneyInput'
 
 const categoryOptions = CATEGORIES.map((category) => ({
   value: category,
@@ -84,11 +85,8 @@ export function AddTransactionForm({ onSubmit, onCancel, initialValues }) {
       />
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Input
+        <MoneyInput
           label="Valor"
-          type="number"
-          min="0"
-          step="0.01"
           placeholder="0,00"
           value={values.amount}
           error={errors.amount}

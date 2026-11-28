@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
+import { MoneyInput } from '@/components/ui/MoneyInput'
 import { Modal } from '@/components/ui/Modal'
 import { CARD_BRANDS, CARD_THEMES } from '@/constants/cardThemes'
 
@@ -150,7 +151,7 @@ export function CardFormModal({ open, card, onClose, onSave }) {
             placeholder="Não informe o número completo"
           />
           <Input label="Titular (opcional)" value={values.cardholder_name} onChange={(event) => update('cardholder_name', event.target.value)} maxLength={80} />
-          <Input label="Limite total (R$)" type="number" min="0" max="9999999999.99" step="0.01" value={values.limit} onChange={(event) => update('limit', event.target.value)} required />
+          <MoneyInput label="Limite total (R$)" value={values.limit} onChange={(event) => update('limit', event.target.value)} required />
           <Input label="Tipo" as="select" value={values.network} options={[{ value: 'credit', label: 'Crédito' }, { value: 'debit', label: 'Débito' }]} onChange={(event) => update('network', event.target.value)} />
           <Input label="Dia de fechamento da fatura" type="number" min="1" max="31" value={values.closing_day} onChange={(event) => update('closing_day', event.target.value)} required />
           <Input label="Dia de vencimento" type="number" min="1" max="31" value={values.due_day} onChange={(event) => update('due_day', event.target.value)} required />

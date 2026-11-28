@@ -5,6 +5,7 @@ import { AppShell } from '@/app/AppShell'
 import { Header } from '@/components/layout/Header'
 import { Sidebar } from '@/components/layout/Sidebar'
 import { Button } from '@/components/ui/Button'
+import { MoneyInput } from '@/components/ui/MoneyInput'
 import { Card } from '@/components/ui/Card'
 import { PremiumBadge } from '@/components/ui/PremiumBadge'
 import { SectionHeader } from '@/components/ui/SectionHeader'
@@ -92,11 +93,8 @@ export function PlanningPage({ onSignOut }) {
                     <span className="text-xs text-[var(--text-secondary)]">Gasto: {formatCurrency(spent)}</span>
                   </div>
                   <div className="mt-4 flex gap-2">
-                    <input
+                    <MoneyInput
                       aria-label={`Limite mensal para ${category}`}
-                      type="number"
-                      min="0.01"
-                      step="0.01"
                       value={drafts[category] ?? budget?.amount ?? ''}
                       onChange={(event) => setDrafts((current) => ({ ...current, [category]: event.target.value }))}
                       className="min-w-0 flex-1 rounded-xl border border-slate-900/10 bg-white/70 px-3 py-2 text-sm dark:border-white/10 dark:bg-white/5"

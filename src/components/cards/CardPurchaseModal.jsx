@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
+import { MoneyInput } from '@/components/ui/MoneyInput'
 import { Modal } from '@/components/ui/Modal'
 import { CARD_PURCHASE_CATEGORIES } from '@/constants/cardThemes'
 import { buildInstallmentSchedule } from '@/utils/cardBilling'
@@ -131,7 +132,7 @@ export function CardPurchaseModal({ open, cards, purchase, cardId, onClose, onSa
         />
         <div className="grid gap-4 sm:grid-cols-2">
           <Input label="Descrição da compra" value={values.title} onChange={(event) => update('title', event.target.value)} maxLength={120} required />
-          <Input label="Valor total (R$)" type="number" min="0.01" max="9999999999.99" step="0.01" value={values.amount} onChange={(event) => update('amount', event.target.value)} required />
+          <MoneyInput label="Valor total (R$)" value={values.amount} onChange={(event) => update('amount', event.target.value)} required />
           <Input label="Data da compra" type="date" max={localDateValue()} value={values.purchase_date} onChange={(event) => update('purchase_date', event.target.value)} required />
           <Input label="Categoria" as="select" value={values.category} options={CARD_PURCHASE_CATEGORIES.map((category) => ({ value: category, label: category }))} onChange={(event) => update('category', event.target.value)} />
           <Input label="Quantidade de parcelas" type="number" min="1" max="48" step="1" value={values.installments_count} onChange={(event) => update('installments_count', event.target.value)} required />

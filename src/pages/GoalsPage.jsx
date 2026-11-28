@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Input } from '@/components/ui/Input'
+import { MoneyInput } from '@/components/ui/MoneyInput'
 import { Modal } from '@/components/ui/Modal'
 import { PremiumBadge } from '@/components/ui/PremiumBadge'
 import { SectionHeader } from '@/components/ui/SectionHeader'
@@ -159,8 +160,8 @@ export function GoalsPage({ onSignOut }) {
           <Input label="Título" value={form.title} onChange={(event) => setForm((current) => ({ ...current, title: event.target.value }))} required />
           <Input label="Descrição" value={form.description} onChange={(event) => setForm((current) => ({ ...current, description: event.target.value }))} />
           <div className="grid gap-4 sm:grid-cols-2">
-            <Input label="Valor-alvo (R$)" type="number" min="0.01" step="0.01" value={form.target_amount} onChange={(event) => setForm((current) => ({ ...current, target_amount: event.target.value }))} required />
-            <Input label="Já economizado (R$)" type="number" min="0" step="0.01" value={form.current_amount} onChange={(event) => setForm((current) => ({ ...current, current_amount: event.target.value }))} />
+            <MoneyInput label="Valor-alvo (R$)" value={form.target_amount} onChange={(event) => setForm((current) => ({ ...current, target_amount: event.target.value }))} required />
+            <MoneyInput label="Já economizado (R$)" value={form.current_amount} onChange={(event) => setForm((current) => ({ ...current, current_amount: event.target.value }))} />
             <Input label="Prazo" type="date" value={form.target_date} onChange={(event) => setForm((current) => ({ ...current, target_date: event.target.value }))} />
             <Input label="Prioridade" as="select" value={String(form.priority)} options={[{ value: '1', label: 'Baixa' }, { value: '2', label: 'Média' }, { value: '3', label: 'Alta' }]} onChange={(event) => setForm((current) => ({ ...current, priority: event.target.value }))} />
           </div>
