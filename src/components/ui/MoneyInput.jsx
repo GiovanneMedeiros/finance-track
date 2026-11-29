@@ -8,7 +8,7 @@ function formatMoney(value) {
   return `${Math.floor(cents / 100).toLocaleString('pt-BR')},${String(cents % 100).padStart(2, '0')}`
 }
 
-export function parseMoneyInput(value) {
+function parseMoneyInput(value) {
   const digits = String(value).replace(/\D/g, '')
   return digits ? String(Number(digits) / 100) : ''
 }

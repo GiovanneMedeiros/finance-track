@@ -73,8 +73,8 @@ const features = [
   },
   {
     icon: Target,
-    title: 'Metas que se cumprem',
-    text: 'Defina objetivos, acompanhe o progresso e receba alertas antes de estourar o orçamento.',
+    title: 'Metas que se cumprem (Premium)',
+    text: 'No plano Premium, defina objetivos, acompanhe o progresso e veja quando uma categoria passa do orçamento.',
     color: 'bg-orange-500',
   },
 ]
@@ -175,7 +175,8 @@ export function DashboardPreview() {
               <BellRing size={12} /> Lazer +18%
             </MotionDiv>
           </div>
-          <div className="mt-6 flex h-44 items-end gap-1.5 sm:gap-2.5">
+          <p className="mt-1 text-[11px] text-slate-400">Exemplo ilustrativo, não são dados reais.</p>
+          <div className="mt-5 flex h-44 items-end gap-1.5 sm:gap-2.5">
             {months.map((value, index) => (
               <div key={index} className="flex h-full flex-1 flex-col items-center gap-2">
                 <div className="flex w-full flex-1 items-end">
