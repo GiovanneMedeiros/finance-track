@@ -24,8 +24,11 @@ function getAllowedOrigin(request: Request) {
   const origin = request.headers.get('origin')
   if (!origin) return null
 
-  const configuredOrigin = Deno.env.get('APP_URL')?.replace(/\/$/, '')
-  if (LOCAL_ORIGINS.has(origin) || origin === configuredOrigin) return origin
+  const configuredOrigins = (Deno.env.get('APP_URL') ?? '')
+    .split(',')
+    .map((value) => value.trim().replace(/\/$/, ''))
+    .filter(Boolean)
+  if (LOCAL_ORIGINS.has(origin) || configuredOrigins.includes(origin)) return origin
   return false
 }
 

@@ -53,9 +53,12 @@ type PluggyTransaction = JsonRecord & {
 
 const corsHeaders = (request: Request) => {
   const origin = request.headers.get('origin') ?? ''
-  const configuredOrigin = Deno.env.get('FINANCETRACK_APP_ORIGIN')?.replace(/\/$/, '')
+  const configuredOrigins = (Deno.env.get('FINANCETRACK_APP_ORIGIN') ?? '')
+    .split(',')
+    .map((value) => value.trim().replace(/\/$/, ''))
+    .filter(Boolean)
   const allowedOrigins = new Set([
-    configuredOrigin,
+    ...configuredOrigins,
     'http://localhost:5173',
     'http://127.0.0.1:5173',
   ].filter(Boolean))

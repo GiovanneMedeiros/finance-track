@@ -22,8 +22,8 @@ verify_jwt = false
 verify_jwt = true
 
 [auth]
-additional_redirect_urls = ["https://finance-track-kappa.vercel.app/**"]
-site_url = "https://finance-track-kappa.vercel.app"
+additional_redirect_urls = ["https://financetrackbr.com.br/**", "https://www.financetrackbr.com.br/**", "https://finance-track-kappa.vercel.app/**"]
+site_url = "https://financetrackbr.com.br"
 
 [auth.email]
 enable_confirmations = true
