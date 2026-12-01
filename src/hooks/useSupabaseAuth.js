@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 
 import { getAttribution, trackSignUp } from '@/services/analytics'
 import { toSignupMetadata } from '@/services/attribution'
+import { isExistingAccountResponse, normalizeEmail } from '@/utils/authSignup'
 import { supabase } from '@/services/supabaseClient'
 
 export function useSupabaseAuth() {
@@ -66,7 +67,7 @@ export function useSupabaseAuth() {
     setError(null)
 
     const { data, error: signUpError } = await supabase.auth.signUp({
-      email,
+      email: normalizeEmail(email),
       password,
       options: {
         // O link de confirmação volta para o site de onde a pessoa se cadastrou.
@@ -80,6 +81,11 @@ export function useSupabaseAuth() {
 
     if (signUpError) {
       return { error: signUpError }
+    }
+
+    // E-mail repetido: o Supabase não avisa, então avisamos nós (e não contamos como cadastro).
+    if (isExistingAccountResponse(data)) {
+      return { error: { message: 'User already registered' } }
     }
 
     trackSignUp()
