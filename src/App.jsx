@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 
 import { useSupabaseAuth } from '@/hooks/useSupabaseAuth'
@@ -24,6 +24,21 @@ const PrivacyPage = lazy(() => import('@/pages/LegalPage').then((module) => ({ d
 const TermsPage = lazy(() => import('@/pages/LegalPage').then((module) => ({ default: module.TermsPage })))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })))
 
+// Baixa o painel em segundo plano enquanto a pessoa está no login/cadastro: ao
+// entrar, o arquivo já está no navegador (sem tela de carregamento nem falha).
+function usePrefetchDashboard(enabled) {
+  useEffect(() => {
+    if (!enabled) return undefined
+    const run = () => { import('@/pages/DashboardPage').catch(() => {}) }
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(run, { timeout: 4000 })
+      return () => window.cancelIdleCallback(id)
+    }
+    const id = window.setTimeout(run, 2000)
+    return () => window.clearTimeout(id)
+  }, [enabled])
+}
+
 function PageLoading() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white">
@@ -35,6 +50,7 @@ function PageLoading() {
 function App() {
   const { user, loading, signIn, signUp, signOut, resetPassword, error: authError } = useSupabaseAuth()
   const [isSubmitting, setIsSubmitting] = useState(false)
+  usePrefetchDashboard(!user && !loading)
 
   // Returns { error } or { success } so the form can show the outcome in place.
   const handleAuthenticate = async ({ type, values }) => {

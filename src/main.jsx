@@ -8,13 +8,22 @@ import '@fontsource/space-grotesk/700.css'
 import './index.css'
 import App from './App.jsx'
 import { Analytics } from '@vercel/analytics/react'
+import { ErrorBoundary } from '@/components/ui/ErrorBoundary'
 import { initAnalytics } from './services/analytics'
+import { reloadOnce } from './utils/chunkErrors'
 
 initAnalytics()
 
+// Um arquivo do app não carregou (site atualizado com a aba aberta): recarrega uma vez.
+window.addEventListener('vite:preloadError', (event) => {
+  if (reloadOnce()) event.preventDefault()
+})
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
     <Analytics />
   </StrictMode>,
 )
