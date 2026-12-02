@@ -7,7 +7,7 @@ const CONTACT_EMAIL = 'financetrack.suporte@gmail.com'
 const CONTROLLER = 'Giovanne Medeiros da Silva'
 const UPDATED_AT = '28 de novembro de 2026'
 
-function LegalLayout({ title, children }) {
+function LegalLayout({ title, updatedAt = UPDATED_AT, children }) {
   return (
     <div className="min-h-screen bg-[#f7faf8] text-slate-800 dark:bg-[#0b0e13] dark:text-slate-200">
       <header className="border-b border-slate-900/5 bg-white/80 dark:border-white/5 dark:bg-slate-950/60">
@@ -27,7 +27,7 @@ function LegalLayout({ title, children }) {
 
       <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
         <h1 className="text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl">{title}</h1>
-        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Última atualização: {UPDATED_AT}</p>
+        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Última atualização: {updatedAt}</p>
         <div className="legal-content mt-8 space-y-8 text-[15px] leading-7">{children}</div>
       </main>
 
@@ -35,6 +35,8 @@ function LegalLayout({ title, children }) {
         <Link to="/privacidade" className="hover:underline">Política de Privacidade</Link>
         <span className="mx-2">·</span>
         <Link to="/termos" className="hover:underline">Termos de Uso</Link>
+        <span className="mx-2">·</span>
+        <Link to="/cancelamento" className="hover:underline">Cancelamento e reembolso</Link>
         <p className="mt-2">© {new Date().getFullYear()} FinanceTrack</p>
       </footer>
     </div>
@@ -276,6 +278,54 @@ export function TermsPage() {
           Dúvidas: {mail}. Estes termos seguem as leis brasileiras. Fica eleito o foro do domicílio do consumidor para
           resolver qualquer questão.
         </p>
+      </Section>
+    </LegalLayout>
+  )
+}
+
+export function RefundPage() {
+  return (
+    <LegalLayout title="Cancelamento e reembolso" updatedAt="2 de dezembro de 2026">
+      <p>
+        Esta página resume como cancelar o plano Premium do FinanceTrack e como funciona o reembolso. Ela segue os{' '}
+        <Link to="/termos" className="font-medium text-emerald-700 underline dark:text-emerald-400">
+          Termos de Uso
+        </Link>
+        .
+      </p>
+
+      <Section title="Como cancelar">
+        <List
+          items={[
+            'Pelo link de gerenciamento da assinatura que a Cakto (a plataforma de pagamento) envia por e-mail.',
+            { key: 'mail-cancel', node: <>Ou escrevendo para {mail}, com o e-mail da sua conta no FinanceTrack.</> },
+            'Os recursos Premium continuam liberados até o fim do período já pago.',
+            'O cancelamento vale para as próximas cobranças: depois dele, a assinatura não renova.',
+          ]}
+        />
+      </Section>
+
+      <Section title="Reembolso">
+        <List
+          items={[
+            'Se você pedir o cancelamento em até 7 dias após a primeira contratação, o reembolso é integral, conforme o art. 49 do Código de Defesa do Consumidor (direito de arrependimento).',
+            { key: 'mail-refund', node: <>Para pedir, escreva para {mail} informando o e-mail da conta e que deseja o reembolso.</> },
+            'Quem já tinha o Premium e renovou o plano segue os Termos de Uso: o cancelamento evita as próximas cobranças.',
+          ]}
+        />
+      </Section>
+
+      <Section title="Plano Grátis e exclusão da conta">
+        <List
+          items={[
+            'O plano Grátis não tem cobrança e não precisa ser cancelado.',
+            'Se você tem Premium, cancele a assinatura antes de excluir a conta (Configurações → Excluir conta).',
+          ]}
+        />
+      </Section>
+
+      <Section title="Dúvidas">
+        <p>Fale com a gente em {mail}. Estamos aqui para ajudar.</p>
       </Section>
     </LegalLayout>
   )

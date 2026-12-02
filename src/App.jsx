@@ -21,6 +21,7 @@ const FinanceAIComingSoonPage = lazy(() => import('@/pages/FinanceAIComingSoonPa
 const SettingsPage = lazy(() => import('@/pages/SettingsPage').then((module) => ({ default: module.SettingsPage })))
 const PrivacyPage = lazy(() => import('@/pages/LegalPage').then((module) => ({ default: module.PrivacyPage })))
 const TermsPage = lazy(() => import('@/pages/LegalPage').then((module) => ({ default: module.TermsPage })))
+const RefundPage = lazy(() => import('@/pages/LegalPage').then((module) => ({ default: module.RefundPage })))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })))
 
 // Baixa o painel em segundo plano enquanto a pessoa está no login/cadastro: ao
@@ -100,6 +101,7 @@ function App() {
           <Routes>
             <Route path="/privacidade" element={<PrivacyPage />} />
             <Route path="/termos" element={<TermsPage />} />
+            <Route path="/cancelamento" element={<RefundPage />} />
             <Route
               path="*"
               element={
@@ -135,6 +137,7 @@ function App() {
           <Route path="/settings" element={<SettingsPage onSignOut={signOut} />} />
           <Route path="/privacidade" element={<PrivacyPage />} />
           <Route path="/termos" element={<TermsPage />} />
+          <Route path="/cancelamento" element={<RefundPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>

@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import {
   BellRing,
   Check,
+  ChevronDown,
   CreditCard,
   EyeOff,
   FileLock2,
@@ -230,7 +231,6 @@ const plans = [
       'Dashboard com receitas, despesas e saldo',
       'Lançamentos e categorias ilimitados',
       'Importação de extratos em CSV',
-      'Cartões de todos os bancos',
       'Modo claro e escuro',
     ],
   },
@@ -244,6 +244,7 @@ const plans = [
     highlight: true,
     features: [
       'Tudo do plano Grátis',
+      'Cartões de todos os bancos, com compras e faturas',
       'Planejamento mensal por categoria',
       'Metas com acompanhamento de progresso',
       'Relatórios avançados',
@@ -474,6 +475,62 @@ export function HowItWorksSection({ onStart }) {
           Criar conta grátis
         </button>
       </MotionDiv>
+    </section>
+  )
+}
+
+const faqItems = [
+  {
+    q: 'O FinanceTrack pede a senha do meu banco?',
+    a: 'Não. Você registra os gastos manualmente ou importa o extrato em CSV. Não há conexão com a sua conta bancária e nunca guardamos credenciais do banco.',
+  },
+  {
+    q: 'Ele se conecta sozinho ao meu banco?',
+    a: 'Não. O registro é feito por você, lançando cada compra ou importando um arquivo CSV (até 500 linhas por importação, com prévia antes de salvar).',
+  },
+  {
+    q: 'O plano Grátis é grátis mesmo?',
+    a: 'Sim. R$ 0, para sempre, sem pedir cartão de crédito. Você só paga se quiser assinar o Premium.',
+  },
+  {
+    q: 'O que o Premium inclui e quanto custa?',
+    a: 'R$ 29,90 por mês, sem fidelidade, pago por Pix ou cartão de crédito. Inclui cartões e faturas, planejamento mensal por categoria, metas, relatórios avançados e insights sobre seus gastos. O FinanceTrack IA, um assistente com inteligência artificial, chega em breve.',
+  },
+  {
+    q: 'Como cancelo a assinatura? Tem reembolso?',
+    a: 'Você cancela quando quiser, pelo link de gerenciamento enviado pela Cakto ou escrevendo para o nosso e-mail. Se pedir em até 7 dias após a primeira contratação, o reembolso é integral. Veja os detalhes na página de cancelamento e reembolso.',
+  },
+  {
+    q: 'Meus dados estão seguros?',
+    a: 'Cada pessoa só enxerga os próprios dados, a conexão é protegida por HTTPS e a senha é guardada criptografada. Você pode excluir a conta quando quiser, em Configurações.',
+  },
+  {
+    q: 'Funciona no celular?',
+    a: 'Sim, pelo navegador do celular ou do computador. Ainda não temos aplicativo para baixar.',
+  },
+]
+
+export function FaqSection() {
+  return (
+    <section className="space-y-8">
+      <div className="mx-auto max-w-2xl space-y-3 text-center">
+        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-emerald-600 dark:text-emerald-400">Dúvidas</p>
+        <h2 className="text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl">Perguntas frequentes</h2>
+      </div>
+      <div className="mx-auto max-w-3xl space-y-3">
+        {faqItems.map((item) => (
+          <details
+            key={item.q}
+            className="group rounded-2xl border border-slate-900/8 bg-white/60 px-5 py-4 backdrop-blur-xl open:bg-white dark:border-white/8 dark:bg-white/[0.03] dark:open:bg-white/[0.05]"
+          >
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-[15px] font-semibold text-slate-900 dark:text-white [&::-webkit-details-marker]:hidden">
+              {item.q}
+              <ChevronDown size={18} className="shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180" />
+            </summary>
+            <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">{item.a}</p>
+          </details>
+        ))}
+      </div>
     </section>
   )
 }

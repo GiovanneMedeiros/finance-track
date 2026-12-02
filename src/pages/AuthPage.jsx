@@ -12,6 +12,7 @@ import {
   HowItWorksSection,
   PricingSection,
   SecuritySection,
+  FaqSection,
 } from '@/components/auth/AuthLandingSections'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 
@@ -205,6 +206,10 @@ export function AuthPage({ onAuthenticate, authError, isSubmitting }) {
             <SecuritySection />
           </div>
 
+          <div id="duvidas" className="scroll-mt-24">
+            <FaqSection />
+          </div>
+
           {/* CTA */}
           <MotionDiv
             initial={{ opacity: 0, y: 30 }}
@@ -279,9 +284,12 @@ export function AuthPage({ onAuthenticate, authError, isSubmitting }) {
         </AnimatePresence>
 
         <footer className="relative z-10 border-t border-slate-900/5 px-4 py-8 text-center text-xs text-slate-600 dark:border-white/5 dark:text-slate-400">
-          <nav aria-label="Documentos legais" className="mb-3 flex justify-center gap-4 text-sm">
+          <nav aria-label="Links do rodapé" className="mb-3 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
             <Link to="/privacidade" className="hover:text-slate-900 hover:underline dark:hover:text-white">Política de Privacidade</Link>
             <Link to="/termos" className="hover:text-slate-900 hover:underline dark:hover:text-white">Termos de Uso</Link>
+            <Link to="/cancelamento" className="hover:text-slate-900 hover:underline dark:hover:text-white">Cancelamento e reembolso</Link>
+            <a href="mailto:financetrack.suporte@gmail.com" className="hover:text-slate-900 hover:underline dark:hover:text-white">Contato</a>
+            <a href="https://www.instagram.com/financetrackbr/" target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 hover:underline dark:hover:text-white">Instagram</a>
           </nav>
           © {new Date().getFullYear()} FinanceTrack. Nubank, PicPay, C6 Bank e Inter são marcas de seus respectivos donos.
         </footer>
