@@ -28,6 +28,7 @@ import {
 
 import { AppShell } from '@/app/AppShell'
 import { PremiumCheckoutModal } from '@/components/dashboard/PremiumCheckoutModal'
+import { PremiumFeature } from '@/components/ui/PremiumFeature'
 import { CardBillList } from '@/components/cards/CardBillList'
 import { CardFormModal } from '@/components/cards/CardFormModal'
 import { CardPurchaseList } from '@/components/cards/CardPurchaseList'
@@ -84,7 +85,7 @@ function StatCard({ icon: Icon, label, value, note, tone = 'emerald' }) {
 }
 
 export function CardsPage({ onSignOut }) {
-  const { profile, isPremium } = useUserPlan()
+  const { profile, isPremium, loading: planLoading } = useUserPlan()
   const portfolio = useCardPortfolio()
   const {
     cards,
@@ -213,6 +214,7 @@ export function CardsPage({ onSignOut }) {
       sidebar={appSidebar}
       header={<Header currentDateLabel={formatLongDate(new Date())} transactionCount={purchases.length} onSignOut={onSignOut} />}
     >
+      <PremiumFeature isPremium={isPremium} loading={planLoading} title="Cartões são exclusivos Premium" description="Cadastre seus cartões, lance compras e parcelas e acompanhe as faturas de cada um.">
       <div className="space-y-6">
         <SectionHeader
           title="Meus Cartões"
@@ -504,6 +506,7 @@ export function CardsPage({ onSignOut }) {
           onSave={savePurchase}
         />
       ) : null}
+      </PremiumFeature>
       <PremiumCheckoutModal open={showPremium} onClose={() => setShowPremium(false)} />
     </AppShell>
   )

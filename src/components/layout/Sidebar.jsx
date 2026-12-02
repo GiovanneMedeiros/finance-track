@@ -33,7 +33,7 @@ const navGroups = [
     items: [
       { label: 'Dashboard', icon: LayoutDashboard, path: '/' },
       { label: 'Transações', icon: ArrowUpDown, path: '/transactions' },
-      { label: 'Cartões', icon: CreditCard, path: '/cards' },
+      { label: 'Cartões', icon: CreditCard, path: '/cards', premium: true },
       { label: 'Faturas', icon: FileText, path: '/invoices' },
     ],
   },
