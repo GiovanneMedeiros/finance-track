@@ -141,7 +141,7 @@ checkout recorrente e o webhook de confirmação.
 
 O projeto está disponível online:
 
-👉 https://finance-track-kappa.vercel.app/
+👉 https://www.financetrackbr.com.br/
 
 ---
 

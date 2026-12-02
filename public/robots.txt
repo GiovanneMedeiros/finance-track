@@ -11,4 +11,4 @@ Disallow: /imports
 Disallow: /finance-ai
 Disallow: /settings
 
-Sitemap: https://finance-track-kappa.vercel.app/sitemap.xml
+Sitemap: https://www.financetrackbr.com.br/sitemap.xml
