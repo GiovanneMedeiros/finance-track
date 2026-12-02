@@ -183,7 +183,7 @@ export function AuthPage({ onAuthenticate, authError, isSubmitting }) {
           {/* Banks */}
           <section id="bancos" className="scroll-mt-24 space-y-5">
             <p className="text-center text-xs font-semibold uppercase tracking-[0.24em] text-slate-500 dark:text-slate-400">
-              Cadastre cartões de qualquer banco
+              Gastos de cartões de qualquer banco
             </p>
             <BankMarquee />
           </section>
@@ -290,6 +290,7 @@ export function AuthPage({ onAuthenticate, authError, isSubmitting }) {
             <Link to="/cancelamento" className="hover:text-slate-900 hover:underline dark:hover:text-white">Cancelamento e reembolso</Link>
             <a href="mailto:financetrack.suporte@gmail.com" className="hover:text-slate-900 hover:underline dark:hover:text-white">Contato</a>
             <a href="https://www.instagram.com/financetrackbr/" target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 hover:underline dark:hover:text-white">Instagram</a>
+            <a href="https://www.tiktok.com/@financetrackbr" target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 hover:underline dark:hover:text-white">TikTok</a>
           </nav>
           © {new Date().getFullYear()} FinanceTrack. Nubank, PicPay, C6 Bank e Inter são marcas de seus respectivos donos.
         </footer>

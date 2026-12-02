@@ -1,11 +1,13 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 
 import { useSupabaseAuth } from '@/hooks/useSupabaseAuth'
 import { translateAuthError } from '@/utils/authErrors'
 import { isSupabaseConfigured } from '@/services/supabaseClient'
 import { AnalyticsConsent } from '@/components/ui/AnalyticsConsent'
 import { FinanceDataProvider } from '@/context/FinanceDataProvider'
+import { RouteMeta } from '@/components/RouteMeta'
+import { isKnownPath } from '@/utils/routeMeta'
 
 const AuthPage = lazy(() => import('@/pages/AuthPage').then((module) => ({ default: module.AuthPage })))
 const DashboardPage = lazy(() => import('@/pages/DashboardPage').then((module) => ({ default: module.DashboardPage })))
@@ -45,6 +47,13 @@ function PageLoading() {
       Carregando página...
     </div>
   )
+}
+
+// Quem não está logado e abre um endereço do app vê a tela de entrada; endereços que não
+// existem mostram a página 404.
+function LoggedOutFallback({ children }) {
+  const { pathname } = useLocation()
+  return isKnownPath(pathname) ? children : <NotFoundPage />
 }
 
 function App() {
@@ -105,15 +114,18 @@ function App() {
             <Route
               path="*"
               element={
-                <AuthPage
-                  onAuthenticate={handleAuthenticate}
-                  authError={translateAuthError(authError)}
-                  isSubmitting={isSubmitting}
-                />
+                <LoggedOutFallback>
+                  <AuthPage
+                    onAuthenticate={handleAuthenticate}
+                    authError={translateAuthError(authError)}
+                    isSubmitting={isSubmitting}
+                  />
+                </LoggedOutFallback>
               }
             />
           </Routes>
         </Suspense>
+        <RouteMeta loggedIn={false} />
         <AnalyticsConsent />
       </BrowserRouter>
     )
@@ -142,6 +154,7 @@ function App() {
         </Routes>
       </Suspense>
       </FinanceDataProvider>
+      <RouteMeta loggedIn />
       <AnalyticsConsent />
     </BrowserRouter>
   )

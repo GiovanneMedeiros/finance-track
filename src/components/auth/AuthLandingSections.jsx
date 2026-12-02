@@ -62,8 +62,8 @@ const features = [
   },
   {
     icon: CreditCard,
-    title: 'Todos os cartões juntos',
-    text: 'Limites, vencimentos e faturas de todos os bancos lado a lado, sem abrir cinco apps.',
+    title: 'Todos os cartões juntos (Premium)',
+    text: 'No plano Premium, cadastre os cartões de todos os bancos e veja limites, vencimentos e faturas lado a lado, sem abrir cinco apps.',
     color: 'bg-violet-600',
   },
   {
@@ -399,12 +399,12 @@ const howItWorksSteps = [
     text: 'Leva menos de um minuto e não pede cartão de crédito.',
   },
   {
-    title: 'Cadastre cartões e lance seus gastos',
-    text: 'Adicione os cartões de qualquer banco e registre cada compra na hora, ou importe o extrato em CSV com até 500 linhas.',
+    title: 'Lance seus gastos',
+    text: 'Registre cada compra na hora, ou importe o extrato em CSV com até 500 linhas. No Premium, você ainda cadastra os cartões e acompanha as faturas.',
   },
   {
     title: 'Veja para onde vai o seu dinheiro',
-    text: 'Os gastos são separados por categoria e por cartão, e você acompanha o mês em gráficos simples.',
+    text: 'Os gastos são separados por categoria e você acompanha o mês em gráficos simples.',
   },
 ]
 
