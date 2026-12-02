@@ -1,12 +1,59 @@
-<div style="font-family: Arial, Helvetica, sans-serif; max-width: 480px; margin: 0 auto; padding: 32px 24px; color: #0f172a;">
-  <h1 style="font-size: 22px; margin: 0 0 16px;">Falta só um passo</h1>
-  <p style="font-size: 15px; line-height: 1.6; color: #334155; margin: 0 0 24px;">
-    Olá! Recebemos o seu cadastro no FinanceTrack. Toque no botão abaixo para confirmar o seu e-mail e entrar na sua conta.
-  </p>
-  <p style="margin: 0 0 24px;">
-    <a href="{{ .ConfirmationURL }}" style="display: inline-block; background: #059669; color: #ffffff; text-decoration: none; font-weight: bold; font-size: 15px; padding: 14px 24px; border-radius: 12px;">Confirmar meu e-mail</a>
-  </p>
-  <p style="font-size: 13px; line-height: 1.6; color: #64748b; margin: 0;">
-    Se você não criou uma conta no FinanceTrack, ignore este e-mail.
-  </p>
-</div>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
+  <title>Confirme seu cadastro no FinanceTrack</title>
+</head>
+<body style="margin:0;padding:0;background-color:#eef3f0;font-family:Arial,Helvetica,sans-serif;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">Falta só um passo: confirme seu e-mail e comece a organizar seus gastos.</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eef3f0" style="background-color:#eef3f0;">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+        <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;">
+          <tr>
+            <td bgcolor="#0b1220" style="background-color:#0b1220;border-radius:20px 20px 0 0;padding:28px 32px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td valign="middle" style="padding-right:12px;"><img src="https://www.financetrackbr.com.br/favicon-192.png" width="44" height="44" alt="FinanceTrack" style="display:block;border:0;border-radius:10px;"></td>
+                  <td valign="middle" style="font-size:22px;line-height:26px;font-weight:bold;color:#ffffff;">FinanceTrack</td>
+                </tr>
+              </table>
+              <p style="margin:14px 0 0;font-size:14px;line-height:20px;color:#6ee7b7;">Todos os seus cartões. Um só painel.</p>
+            </td>
+          </tr>
+          <tr>
+            <td bgcolor="#10b981" style="background-color:#10b981;height:4px;line-height:4px;font-size:0;">&nbsp;</td>
+          </tr>
+          <tr>
+            <td bgcolor="#ffffff" style="background-color:#ffffff;border-radius:0 0 20px 20px;padding:36px 32px 32px;">
+              <h1 style="margin:0 0 16px;font-size:24px;line-height:32px;color:#0f172a;">Falta só um passo</h1>
+              <p style="margin:0 0 16px;font-size:16px;line-height:26px;color:#334155;">Olá! Recebemos o seu cadastro no FinanceTrack. Toque no botão abaixo para confirmar o seu e-mail e entrar na sua conta.</p>
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 24px;">
+                <tr>
+                  <td bgcolor="#059669" style="background-color:#059669;border-radius:12px;">
+                    <a href="{{ .ConfirmationURL }}" target="_blank" style="display:inline-block;padding:15px 30px;font-size:16px;line-height:20px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:12px;">Confirmar meu e-mail</a>
+                  </td>
+                </tr>
+              </table>
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 24px;"><tr><td width="28" valign="top" style="padding:0 0 10px;font-size:15px;line-height:24px;color:#059669;font-weight:bold;">&#10003;</td><td style="padding:0 0 10px;font-size:15px;line-height:24px;color:#334155;">Lance seus gastos e veja tudo por categoria</td></tr><tr><td width="28" valign="top" style="padding:0 0 10px;font-size:15px;line-height:24px;color:#059669;font-weight:bold;">&#10003;</td><td style="padding:0 0 10px;font-size:15px;line-height:24px;color:#334155;">Importe o extrato do banco em CSV, com prévia antes de salvar</td></tr><tr><td width="28" valign="top" style="padding:0 0 10px;font-size:15px;line-height:24px;color:#059669;font-weight:bold;">&#10003;</td><td style="padding:0 0 10px;font-size:15px;line-height:24px;color:#334155;">Comece no plano Grátis, sem cartão de crédito</td></tr></table>
+              <p style="margin:0 0 6px;font-size:13px;line-height:20px;color:#64748b;">Se o botão não abrir, copie e cole este endereço no navegador:</p>
+              <p style="margin:0 0 24px;font-size:12px;line-height:18px;color:#059669;word-break:break-all;"><a href="{{ .ConfirmationURL }}" target="_blank" style="color:#059669;text-decoration:underline;">{{ .ConfirmationURL }}</a></p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #e2e8f0;padding-top:20px;font-size:13px;line-height:20px;color:#64748b;">Se você não criou uma conta no FinanceTrack, pode ignorar este e-mail com segurança: nenhuma conta será ativada sem a sua confirmação.</td></tr></table>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:24px 16px 0;font-size:12px;line-height:19px;color:#64748b;">
+              Você recebeu esta mensagem porque este e-mail foi usado para criar uma conta.<br>
+              Dúvidas? Responda este e-mail ou escreva para <a href="mailto:financetrack.suporte@gmail.com" style="color:#059669;text-decoration:underline;">financetrack.suporte@gmail.com</a><br>
+              <a href="https://www.financetrackbr.com.br" target="_blank" style="color:#64748b;text-decoration:underline;">financetrackbr.com.br</a> &middot; Nunca pedimos a senha do seu banco.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

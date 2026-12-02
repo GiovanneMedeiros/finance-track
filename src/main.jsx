@@ -10,9 +10,11 @@ import App from './App.jsx'
 import { Analytics } from '@vercel/analytics/react'
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary'
 import { initAnalytics } from './services/analytics'
+import { installErrorReporting } from './services/errorReporter'
 import { reloadOnce } from './utils/chunkErrors'
 
 initAnalytics()
+installErrorReporting()
 
 // Um arquivo do app não carregou (site atualizado com a aba aberta): recarrega uma vez.
 window.addEventListener('vite:preloadError', (event) => {

@@ -9,6 +9,7 @@ import { EditBalanceModal } from '@/components/dashboard/EditBalanceModal'
 import { FinanceChart } from '@/components/dashboard/FinanceChart'
 import { MetricsGrid } from '@/components/dashboard/MetricsGrid'
 import { FinanceAIComingSoonCard } from '@/components/dashboard/FinanceAIComingSoonCard'
+import { OnboardingChecklist } from '@/components/dashboard/OnboardingChecklist'
 import { PremiumCheckoutModal } from '@/components/dashboard/PremiumCheckoutModal'
 import { PremiumInsightsCard } from '@/components/dashboard/PremiumInsightsCard'
 import { PremiumGate } from '@/components/ui/PremiumGate'
@@ -247,6 +248,13 @@ export function DashboardPage({ onSignOut }) {
               </motion.div>
             </div>
           </MotionSection>
+
+          <OnboardingChecklist
+            transactionCount={transactionCount}
+            loading={loading}
+            onAddTransaction={openModal}
+            onImport={() => navigate('/imports')}
+          />
 
           <MetricsGrid summary={summary} displayBalance={displayBalance} />
 

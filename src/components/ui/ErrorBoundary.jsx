@@ -1,5 +1,6 @@
 import { Component } from 'react'
 
+import { reportError } from '@/services/errorReporter'
 import { isChunkLoadError, reloadOnce } from '@/utils/chunkErrors'
 
 // Evita a tela branca: se algo quebrar ao desenhar a página, mostra uma mensagem
@@ -14,6 +15,7 @@ export class ErrorBoundary extends Component {
   componentDidCatch(error, info) {
     if (isChunkLoadError(error) && reloadOnce()) return
     console.error('[FinanceTrack] erro ao desenhar a página', error, info?.componentStack)
+    void reportError(error)
   }
 
   render() {

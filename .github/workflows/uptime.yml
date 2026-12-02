@@ -1,0 +1,43 @@
+name: Verificar se o site está no ar
+
+# Roda a cada 15 minutos. Se alguma checagem falhar, o GitHub manda um e-mail para o dono do
+# repositório avisando que o workflow falhou (Settings > Notifications > Actions).
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  uptime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Página inicial responde e é o FinanceTrack
+        run: |
+          set -e
+          for i in 1 2 3; do
+            code=$(curl -s -o home.html -w '%{http_code}' --max-time 20 https://www.financetrackbr.com.br/ || true)
+            if [ "$code" = "200" ] && grep -q '<div id="root">' home.html; then echo "home ok"; exit 0; fi
+            echo "tentativa $i falhou (HTTP $code)"; sleep 20
+          done
+          echo "::error::A página inicial não respondeu corretamente"; exit 1
+
+      - name: Sitemap e páginas legais respondem
+        run: |
+          set -e
+          for path in /sitemap.xml /privacidade /termos /cancelamento; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://www.financetrackbr.com.br$path" || true)
+            echo "$path -> $code"
+            [ "$code" = "200" ] || { echo "::error::$path respondeu HTTP $code"; exit 1; }
+          done
+
+      - name: Autenticação do Supabase responde
+        run: |
+          set -e
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 https://zymbncfgtnuumdzprwfz.supabase.co/auth/v1/health || true)
+          echo "auth health -> $code"
+          # 401 também prova que o serviço está de pé (a rota pede a chave pública)
+          [ "$code" = "200" ] || [ "$code" = "401" ] || { echo "::error::Supabase Auth respondeu HTTP $code"; exit 1; }
