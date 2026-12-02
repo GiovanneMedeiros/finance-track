@@ -2,6 +2,7 @@ import { createElement } from 'react'
 import { FileUp, LogOut, Plus, Sparkles } from 'lucide-react'
 
 import { Button } from '@/components/ui/Button'
+import { NotificationBell } from '@/components/ui/NotificationBell'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { useTransactions } from '@/hooks/useTransactions'
 
@@ -10,7 +11,7 @@ export function Header({ currentDateLabel, onOpenModal, onOpenInvoice, onSignOut
   const { transactions } = useTransactions()
   const transactionCount = transactions.length
   return (
-    <header className="panel border-slate-900/10 px-5 py-4 transition-colors duration-300 dark:border-white/10 sm:px-6 sm:py-5">
+    <header className="panel relative z-30 border-slate-900/10 px-5 py-4 transition-colors duration-300 dark:border-white/10 sm:px-6 sm:py-5">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         {/* ── Left: title ── */}
         <div className="min-w-0 shrink space-y-2">
@@ -33,6 +34,7 @@ export function Header({ currentDateLabel, onOpenModal, onOpenInvoice, onSignOut
         <div className="flex shrink-0 flex-wrap items-center gap-2 sm:gap-2.5">
           {/* Secondary actions */}
           <div className="flex items-center gap-2">
+            <NotificationBell />
             <ThemeToggle />
 
             {onSignOut ? (

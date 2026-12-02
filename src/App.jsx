@@ -4,7 +4,6 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { useSupabaseAuth } from '@/hooks/useSupabaseAuth'
 import { translateAuthError } from '@/utils/authErrors'
 import { isSupabaseConfigured } from '@/services/supabaseClient'
-import { FinanceAIFloatingButton } from '@/components/financeAI/FinanceAIFloatingButton'
 import { AnalyticsConsent } from '@/components/ui/AnalyticsConsent'
 import { FinanceDataProvider } from '@/context/FinanceDataProvider'
 
@@ -18,7 +17,7 @@ const PlanningPage = lazy(() => import('@/pages/PlanningPage').then((module) => 
 const GoalsPage = lazy(() => import('@/pages/GoalsPage').then((module) => ({ default: module.GoalsPage })))
 const ReportsPage = lazy(() => import('@/pages/ReportsPage').then((module) => ({ default: module.ReportsPage })))
 const ImportsPage = lazy(() => import('@/pages/ImportsPage').then((module) => ({ default: module.ImportsPage })))
-const FinanceAIPage = lazy(() => import('@/pages/FinanceAIPage').then((module) => ({ default: module.FinanceAIPage })))
+const FinanceAIComingSoonPage = lazy(() => import('@/pages/FinanceAIComingSoonPage').then((module) => ({ default: module.FinanceAIComingSoonPage })))
 const SettingsPage = lazy(() => import('@/pages/SettingsPage').then((module) => ({ default: module.SettingsPage })))
 const PrivacyPage = lazy(() => import('@/pages/LegalPage').then((module) => ({ default: module.PrivacyPage })))
 const TermsPage = lazy(() => import('@/pages/LegalPage').then((module) => ({ default: module.TermsPage })))
@@ -132,14 +131,13 @@ function App() {
           <Route path="/categories" element={<CategoriesPage onSignOut={signOut} />} />
           <Route path="/reports" element={<ReportsPage onSignOut={signOut} />} />
           <Route path="/imports" element={<ImportsPage onSignOut={signOut} />} />
-          <Route path="/finance-ai" element={<FinanceAIPage onSignOut={signOut} />} />
+          <Route path="/finance-ai" element={<FinanceAIComingSoonPage onSignOut={signOut} />} />
           <Route path="/settings" element={<SettingsPage onSignOut={signOut} />} />
           <Route path="/privacidade" element={<PrivacyPage />} />
           <Route path="/termos" element={<TermsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
-      <FinanceAIFloatingButton />
       </FinanceDataProvider>
       <AnalyticsConsent />
     </BrowserRouter>

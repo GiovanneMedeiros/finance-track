@@ -8,7 +8,7 @@ import { AddTransactionForm } from '@/components/dashboard/AddTransactionForm'
 import { EditBalanceModal } from '@/components/dashboard/EditBalanceModal'
 import { FinanceChart } from '@/components/dashboard/FinanceChart'
 import { MetricsGrid } from '@/components/dashboard/MetricsGrid'
-import { FinanceAIDashboardCard } from '@/components/dashboard/FinanceAIDashboardCard'
+import { FinanceAIComingSoonCard } from '@/components/dashboard/FinanceAIComingSoonCard'
 import { PremiumCheckoutModal } from '@/components/dashboard/PremiumCheckoutModal'
 import { PremiumInsightsCard } from '@/components/dashboard/PremiumInsightsCard'
 import { PremiumGate } from '@/components/ui/PremiumGate'
@@ -250,7 +250,7 @@ export function DashboardPage({ onSignOut }) {
 
           <MetricsGrid summary={summary} displayBalance={displayBalance} />
 
-          {isPremium ? <FinanceAIDashboardCard transactions={transactions} /> : null}
+          <FinanceAIComingSoonCard />
 
           <PremiumUpgradeCard
             isPremium={isPremium}

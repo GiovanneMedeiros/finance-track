@@ -248,6 +248,7 @@ const plans = [
       'Metas com acompanhamento de progresso',
       'Relatórios avançados',
       'Insights inteligentes sobre seus gastos',
+      'FinanceTrack IA (em breve)',
     ],
   },
 ]

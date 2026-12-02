@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, CheckCircle2, KeyRound, Lock, Mail, MailCheck, ShieldCheck, User, UserPlus } from 'lucide-react'
 
 import { AuthField } from '@/components/auth/AuthField'
+import { PasswordStrength } from '@/components/auth/PasswordStrength'
 
 const MotionDiv = motion.div
 const MotionButton = motion.button
@@ -226,6 +227,8 @@ export const AuthFormPanel = forwardRef(function AuthFormPanel(
                     }
                   />
                 ) : null}
+
+                {mode === 'register' ? <PasswordStrength password={values.password} /> : null}
 
                 {mode === 'register' ? (
                   <AuthField

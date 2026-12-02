@@ -50,13 +50,13 @@ const navGroups = [
     title: 'Sistema',
     items: [
       { label: 'Importações', icon: Import, path: '/imports' },
-      { label: 'Finance AI', icon: Sparkles, path: '/finance-ai', premium: true },
+      { label: 'FinanceTrack IA', icon: Sparkles, path: '/finance-ai', premium: true, soon: true },
       { label: 'Configurações', icon: Settings, path: '/settings' },
     ],
   },
 ]
 
-function NavItem({ label, icon, path, premium, onNavigate }) {
+function NavItem({ label, icon, path, premium, soon, onNavigate }) {
   return (
     <NavLink
       to={path}
@@ -78,7 +78,11 @@ function NavItem({ label, icon, path, premium, onNavigate }) {
                 : 'opacity-50 transition group-hover:opacity-100',
           })}
           <span>{label}</span>
-          {premium ? (
+          {soon ? (
+            <span className="ml-auto rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
+              Em breve
+            </span>
+          ) : premium ? (
             <PremiumBadge compact className="ml-auto" />
           ) : isActive ? (
             <span className="ml-auto h-1.5 w-1.5 rounded-full bg-emerald-500" />
