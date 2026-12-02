@@ -3,6 +3,7 @@ import { AnimatePresence, MotionConfig, motion, useScroll, useTransform } from '
 import { Menu, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
+import { initialAuthLink } from '@/utils/recoveryLink'
 import { AuthFormPanel } from '@/components/auth/AuthFormPanel'
 import { AuthHeroPanel } from '@/components/auth/AuthHeroPanel'
 import {
@@ -28,7 +29,8 @@ const navLinks = [
 
 export function AuthPage({ onAuthenticate, authError, isSubmitting }) {
   const [formHighlight, setFormHighlight] = useState(false)
-  const [authMode, setAuthMode] = useState('login')
+  // Link do e-mail expirado: já abre o formulário em "Esqueci a senha", com o aviso.
+  const [authMode, setAuthMode] = useState(initialAuthLink.error ? 'forgot' : 'login')
   const [menuOpen, setMenuOpen] = useState(false)
   const formPanelRef = useRef(null)
   const emailInputRef = useRef(null)
@@ -36,7 +38,7 @@ export function AuthPage({ onAuthenticate, authError, isSubmitting }) {
   const { scrollY } = useScroll()
   const headerBg = useTransform(scrollY, [0, 80], [0, 1])
 
-  const [loginOpen, setLoginOpen] = useState(false)
+  const [loginOpen, setLoginOpen] = useState(Boolean(initialAuthLink.error))
 
   const openAuth = useCallback((mode = 'login') => {
     setAuthMode(mode)

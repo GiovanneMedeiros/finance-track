@@ -1,3 +1,4 @@
+import './utils/recoveryLink'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource/dm-sans/400.css'

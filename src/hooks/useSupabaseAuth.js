@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { getAttribution, trackSignUp } from '@/services/analytics'
 import { toSignupMetadata } from '@/services/attribution'
 import { isExistingAccountResponse, normalizeEmail } from '@/utils/authSignup'
+import { initialAuthLink } from '@/utils/recoveryLink'
 import { supabase } from '@/services/supabaseClient'
 
 export function useSupabaseAuth() {
@@ -10,6 +11,7 @@ export function useSupabaseAuth() {
   const [session, setSession] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [recovering, setRecovering] = useState(initialAuthLink.recovery)
 
   useEffect(() => {
     let isMounted = true
@@ -31,7 +33,8 @@ export function useSupabaseAuth() {
 
     init()
 
-    const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') setRecovering(true)
       setSession(session)
       setUser(session?.user ?? null)
     })
@@ -128,14 +131,34 @@ export function useSupabaseAuth() {
     return {}
   }, [])
 
+  // Tela "Criar nova senha": usada quando a pessoa chega pelo link de redefinição do e-mail.
+  const updatePassword = useCallback(async (password) => {
+    const { error: updateError } = await supabase.auth.updateUser({ password })
+    if (updateError) return { error: updateError }
+    setRecovering(false)
+    window.history.replaceState(null, '', '/')
+    return {}
+  }, [])
+
+  const cancelRecovery = useCallback(async () => {
+    setRecovering(false)
+    window.history.replaceState(null, '', '/')
+    await supabase.auth.signOut()
+    setSession(null)
+    setUser(null)
+  }, [])
+
   return {
     user,
     session,
     loading,
     error,
+    recovering,
     signIn,
     signUp,
     signOut,
     resetPassword,
+    updatePassword,
+    cancelRecovery,
   }
 }

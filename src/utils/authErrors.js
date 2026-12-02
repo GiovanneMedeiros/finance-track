@@ -7,6 +7,8 @@ const messages = [
   ['email rate limit exceeded', 'Muitas tentativas. Aguarde alguns minutos e tente de novo.'],
   ['for security purposes', 'Por segurança, aguarde alguns segundos antes de tentar de novo.'],
   ['failed to fetch', 'Não foi possível conectar ao servidor. Verifique sua internet.'],
+  ['different from the old password', 'A nova senha precisa ser diferente da anterior.'],
+  ['auth session missing', 'O link expirou. Peça uma nova redefinição em "Esqueci a senha".'],
   ['signups not allowed', 'Novos cadastros estão desativados no momento.'],
 ]
 

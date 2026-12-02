@@ -8,6 +8,7 @@ import { AnalyticsConsent } from '@/components/ui/AnalyticsConsent'
 import { FinanceDataProvider } from '@/context/FinanceDataProvider'
 import { RouteMeta } from '@/components/RouteMeta'
 import { isKnownPath } from '@/utils/routeMeta'
+import { initialAuthLink } from '@/utils/recoveryLink'
 
 const AuthPage = lazy(() => import('@/pages/AuthPage').then((module) => ({ default: module.AuthPage })))
 const DashboardPage = lazy(() => import('@/pages/DashboardPage').then((module) => ({ default: module.DashboardPage })))
@@ -24,6 +25,7 @@ const SettingsPage = lazy(() => import('@/pages/SettingsPage').then((module) => 
 const PrivacyPage = lazy(() => import('@/pages/LegalPage').then((module) => ({ default: module.PrivacyPage })))
 const TermsPage = lazy(() => import('@/pages/LegalPage').then((module) => ({ default: module.TermsPage })))
 const RefundPage = lazy(() => import('@/pages/LegalPage').then((module) => ({ default: module.RefundPage })))
+const ResetPasswordPage = lazy(() => import('@/pages/ResetPasswordPage').then((module) => ({ default: module.ResetPasswordPage })))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })))
 
 // Baixa o painel em segundo plano enquanto a pessoa está no login/cadastro: ao
@@ -57,7 +59,7 @@ function LoggedOutFallback({ children }) {
 }
 
 function App() {
-  const { user, loading, signIn, signUp, signOut, resetPassword, error: authError } = useSupabaseAuth()
+  const { user, loading, signIn, signUp, signOut, resetPassword, updatePassword, cancelRecovery, recovering, error: authError } = useSupabaseAuth()
   const [isSubmitting, setIsSubmitting] = useState(false)
   usePrefetchDashboard(!user && !loading)
 
@@ -103,6 +105,20 @@ function App() {
     )
   }
 
+  if (user && recovering) {
+    return (
+      <Suspense fallback={<PageLoading />}>
+        <ResetPasswordPage
+          onSubmit={async (password) => {
+            const result = await updatePassword(password)
+            return result.error ? { error: translateAuthError(result.error) } : {}
+          }}
+          onCancel={cancelRecovery}
+        />
+      </Suspense>
+    )
+  }
+
   if (!user) {
     return (
       <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
@@ -117,7 +133,7 @@ function App() {
                 <LoggedOutFallback>
                   <AuthPage
                     onAuthenticate={handleAuthenticate}
-                    authError={translateAuthError(authError)}
+                    authError={translateAuthError(authError) || initialAuthLink.error}
                     isSubmitting={isSubmitting}
                   />
                 </LoggedOutFallback>
