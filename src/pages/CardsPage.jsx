@@ -41,7 +41,6 @@ import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Input } from '@/components/ui/Input'
-import { PremiumBadge } from '@/components/ui/PremiumBadge'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { CARD_PURCHASE_CATEGORIES } from '@/constants/cardThemes'
 import { useCardPortfolio } from '@/hooks/useCardPortfolio'
@@ -220,7 +219,6 @@ export function CardsPage({ onSignOut }) {
           description="Cartões, compras e faturas organizados em um só lugar."
           right={(
             <div className="flex flex-wrap items-center gap-2">
-              <PremiumBadge />
               <Button onClick={() => setEditingCard(null)}><Plus size={16} /> Adicionar cartão</Button>
             </div>
           )}

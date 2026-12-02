@@ -7,6 +7,7 @@ import { Sidebar } from '@/components/layout/Sidebar'
 import { Card } from '@/components/ui/Card'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { PremiumBadge } from '@/components/ui/PremiumBadge'
+import { PremiumFeature } from '@/components/ui/PremiumFeature'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { useTransactions } from '@/hooks/useTransactions'
 import { useUserPlan } from '@/hooks/useUserPlan'
@@ -17,7 +18,7 @@ function monthKey(date) {
 }
 
 export function ReportsPage({ onSignOut }) {
-  const { profile, isPremium } = useUserPlan()
+  const { profile, isPremium, loading: planLoading } = useUserPlan()
   const { transactions, loading, error } = useTransactions()
 
   const report = useMemo(() => {
@@ -63,6 +64,7 @@ export function ReportsPage({ onSignOut }) {
       sidebar={<Sidebar balanceLabel={formatCurrency(report.balance)} formattedIncome={formatCurrency(report.income)} formattedExpense={formatCurrency(report.expense)} plan={profile?.plan} isPremium={isPremium} monthlyGoal={null} />}
       header={<Header currentDateLabel={formatLongDate(new Date())} transactionCount={transactions.length} onSignOut={onSignOut} />}
     >
+      <PremiumFeature isPremium={isPremium} loading={planLoading} title="Relatórios avançados são exclusivos Premium" description="Veja a evolução das suas receitas e despesas nos últimos meses e o resumo por categoria.">
       <div className="space-y-6">
         <SectionHeader
           title="Relatórios"
@@ -111,6 +113,7 @@ export function ReportsPage({ onSignOut }) {
           ) : <p className="mt-3 text-sm text-[var(--text-secondary)]">Nenhuma despesa registrada no mês atual.</p>}
         </Card>
       </div>
+      </PremiumFeature>
     </AppShell>
   )
 }

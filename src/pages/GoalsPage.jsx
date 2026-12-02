@@ -11,6 +11,7 @@ import { Input } from '@/components/ui/Input'
 import { MoneyInput } from '@/components/ui/MoneyInput'
 import { Modal } from '@/components/ui/Modal'
 import { PremiumBadge } from '@/components/ui/PremiumBadge'
+import { PremiumFeature } from '@/components/ui/PremiumFeature'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { useGoals } from '@/hooks/useGoals'
 import { useUserPlan } from '@/hooks/useUserPlan'
@@ -27,7 +28,7 @@ const emptyGoal = {
 }
 
 export function GoalsPage({ onSignOut }) {
-  const { profile, isPremium } = useUserPlan()
+  const { profile, isPremium, loading: planLoading } = useUserPlan()
   const { goals, loading, error, saveGoal, removeGoal } = useGoals()
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [editingGoal, setEditingGoal] = useState(null)
@@ -103,6 +104,7 @@ export function GoalsPage({ onSignOut }) {
       }
       header={<Header currentDateLabel={formatLongDate(new Date())} transactionCount={0} onSignOut={onSignOut} />}
     >
+      <PremiumFeature isPremium={isPremium} loading={planLoading} title="Metas são exclusivas Premium" description="Defina objetivos financeiros e acompanhe o progresso de cada um.">
       <div className="space-y-6">
         <SectionHeader
           title="Metas"
@@ -172,6 +174,7 @@ export function GoalsPage({ onSignOut }) {
           </div>
         </form>
       </Modal>
+      </PremiumFeature>
     </AppShell>
   )
 }

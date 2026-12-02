@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button'
 import { MoneyInput } from '@/components/ui/MoneyInput'
 import { Card } from '@/components/ui/Card'
 import { PremiumBadge } from '@/components/ui/PremiumBadge'
+import { PremiumFeature } from '@/components/ui/PremiumFeature'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { useMonthlyBudgets } from '@/hooks/useMonthlyBudgets'
 import { useTransactions } from '@/hooks/useTransactions'
@@ -21,7 +22,7 @@ function currentMonth() {
 }
 
 export function PlanningPage({ onSignOut }) {
-  const { profile, isPremium } = useUserPlan()
+  const { profile, isPremium, loading: planLoading } = useUserPlan()
   const month = currentMonth()
   const { budgets, loading, error, saveBudget } = useMonthlyBudgets(month)
   const { transactions } = useTransactions()
@@ -67,6 +68,7 @@ export function PlanningPage({ onSignOut }) {
       sidebar={<Sidebar plan={profile?.plan} isPremium={isPremium} monthlyGoal={null} />}
       header={<Header currentDateLabel={formatLongDate(new Date())} transactionCount={transactions.length} onSignOut={onSignOut} />}
     >
+      <PremiumFeature isPremium={isPremium} loading={planLoading} title="Planejamento mensal é exclusivo Premium" description="Defina limites por categoria e compare com o que você realmente gastou no mês.">
       <div className="space-y-6">
         <SectionHeader
           title="Planejamento mensal"
@@ -114,6 +116,7 @@ export function PlanningPage({ onSignOut }) {
           </div>
         )}
       </div>
+      </PremiumFeature>
     </AppShell>
   )
 }

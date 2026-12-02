@@ -11,6 +11,7 @@ import { MetricsGrid } from '@/components/dashboard/MetricsGrid'
 import { FinanceAIDashboardCard } from '@/components/dashboard/FinanceAIDashboardCard'
 import { PremiumCheckoutModal } from '@/components/dashboard/PremiumCheckoutModal'
 import { PremiumInsightsCard } from '@/components/dashboard/PremiumInsightsCard'
+import { PremiumGate } from '@/components/ui/PremiumGate'
 import { PremiumUpgradeCard } from '@/components/dashboard/PremiumUpgradeCard'
 import { TransactionFilters } from '@/components/dashboard/TransactionFilters'
 import { TransactionList } from '@/components/dashboard/TransactionList'
@@ -264,10 +265,19 @@ export function DashboardPage({ onSignOut }) {
               isPremium={isPremium}
             />
 
-            <PremiumInsightsCard
-              insights={spendingInsights}
-              forecast={monthlyForecast}
-            />
+            {isPremium ? (
+              <PremiumInsightsCard
+                insights={spendingInsights}
+                forecast={monthlyForecast}
+              />
+            ) : (
+              <PremiumGate
+                isPremium={false}
+                title="Insights inteligentes são Premium"
+                description="Veja a categoria mais pesada do mês e a previsão do seu saldo."
+                onUpgrade={openPremiumModal}
+              />
+            )}
           </section>
 
           <section className="grid gap-5 xl:gap-6">
