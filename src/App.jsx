@@ -59,7 +59,7 @@ function LoggedOutFallback({ children }) {
 }
 
 function App() {
-  const { user, loading, signIn, signUp, signOut, resetPassword, resendConfirmation, updatePassword, cancelRecovery, recovering, error: authError } = useSupabaseAuth()
+  const { user, loading, signIn, signUp, signOut, resetPassword, resendConfirmation, signInWithGoogle, updatePassword, cancelRecovery, recovering, error: authError } = useSupabaseAuth()
   const [isSubmitting, setIsSubmitting] = useState(false)
   usePrefetchDashboard(!user && !loading)
 
@@ -79,6 +79,12 @@ function App() {
           return { success: `Conta criada! Enviamos um link de confirmação para ${values.email}. Se não aparecer em alguns minutos, veja a caixa de spam.` }
         }
         return {}
+      }
+
+      if (type === 'google') {
+        const result = await signInWithGoogle()
+        // Sem erro, o navegador já está indo para a tela do Google.
+        return result.error ? { error: translateAuthError(result.error) } : {}
       }
 
       if (type === 'resend') {

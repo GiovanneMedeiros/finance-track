@@ -9,6 +9,7 @@ const messages = [
   ['failed to fetch', 'Não foi possível conectar ao servidor. Verifique sua internet.'],
   ['different from the old password', 'A nova senha precisa ser diferente da anterior.'],
   ['auth session missing', 'O link expirou. Peça uma nova redefinição em "Esqueci a senha".'],
+  ['provider is not enabled', 'O acesso com Google ainda não está disponível. Use e-mail e senha.'],
   ['signups not allowed', 'Novos cadastros estão desativados no momento.'],
 ]
 

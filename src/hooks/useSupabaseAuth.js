@@ -6,6 +6,30 @@ import { isExistingAccountResponse, normalizeEmail } from '@/utils/authSignup'
 import { initialAuthLink } from '@/utils/recoveryLink'
 import { supabase } from '@/services/supabaseClient'
 
+const GOOGLE_SIGNUP_KEY = 'financetrack:google-signup'
+const NEW_ACCOUNT_WINDOW_MS = 5 * 60 * 1000
+
+// Quem entra com o Google não passa pelo formulário: guardamos aqui a origem do
+// anúncio e contamos o cadastro uma vez, só quando a conta acabou de ser criada.
+function registerGoogleSignup(user) {
+  if (!user || user.app_metadata?.provider !== 'google') return
+  const createdAt = Date.parse(user.created_at)
+  if (!Number.isFinite(createdAt) || Date.now() - createdAt > NEW_ACCOUNT_WINDOW_MS) return
+
+  try {
+    if (window.localStorage.getItem(`${GOOGLE_SIGNUP_KEY}:${user.id}`)) return
+    window.localStorage.setItem(`${GOOGLE_SIGNUP_KEY}:${user.id}`, '1')
+  } catch {
+    return
+  }
+
+  trackSignUp()
+  const metadata = toSignupMetadata(getAttribution())
+  if (Object.keys(metadata).length > 0) {
+    supabase.auth.updateUser({ data: metadata }).catch(() => {})
+  }
+}
+
 export function useSupabaseAuth() {
   const [user, setUser] = useState(null)
   const [session, setSession] = useState(null)
@@ -35,6 +59,10 @@ export function useSupabaseAuth() {
 
     const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === 'PASSWORD_RECOVERY') setRecovering(true)
+      if (event === 'SIGNED_IN') {
+        // Fora do callback: o Supabase não aceita chamar o cliente de dentro dele.
+        setTimeout(() => registerGoogleSignup(session?.user), 0)
+      }
       setSession(session)
       setUser(session?.user ?? null)
     })
@@ -99,6 +127,15 @@ export function useSupabaseAuth() {
     setUser(data.session ? data.user : null)
 
     return { data, needsConfirmation: !data.session }
+  }, [])
+
+  const signInWithGoogle = useCallback(async () => {
+    const { error: oauthError } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: window.location.origin },
+    })
+
+    return oauthError ? { error: oauthError } : {}
   }, [])
 
   const resendConfirmation = useCallback(async ({ email }) => {
@@ -169,6 +206,7 @@ export function useSupabaseAuth() {
     signOut,
     resetPassword,
     resendConfirmation,
+    signInWithGoogle,
     updatePassword,
     cancelRecovery,
   }
