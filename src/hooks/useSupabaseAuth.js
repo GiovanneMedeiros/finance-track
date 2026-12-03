@@ -101,6 +101,16 @@ export function useSupabaseAuth() {
     return { data, needsConfirmation: !data.session }
   }, [])
 
+  const resendConfirmation = useCallback(async ({ email }) => {
+    const { error: resendError } = await supabase.auth.resend({
+      type: 'signup',
+      email: normalizeEmail(email),
+      options: { emailRedirectTo: window.location.origin },
+    })
+
+    return resendError ? { error: resendError } : {}
+  }, [])
+
   const resetPassword = useCallback(async ({ email }) => {
     const { error: resetError } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: window.location.origin,
@@ -158,6 +168,7 @@ export function useSupabaseAuth() {
     signUp,
     signOut,
     resetPassword,
+    resendConfirmation,
     updatePassword,
     cancelRecovery,
   }

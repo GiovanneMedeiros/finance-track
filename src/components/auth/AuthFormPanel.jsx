@@ -252,6 +252,19 @@ export const AuthFormPanel = forwardRef(function AuthFormPanel(
                     className="rounded-2xl border border-rose-300/50 bg-rose-50 p-3 text-sm text-rose-700 dark:border-rose-400/30 dark:bg-rose-950/30 dark:text-rose-200"
                   >
                     {message}
+                    {result?.canResend ? (
+                      <button
+                        type="button"
+                        disabled={isSubmitting}
+                        onClick={async () => {
+                          const outcome = await onSubmit({ type: 'resend', values: { email: values.email.trim() } })
+                          if (outcome?.error || outcome?.success) setResult(outcome)
+                        }}
+                        className="mt-2 block font-semibold underline underline-offset-2 disabled:opacity-60"
+                      >
+                        Reenviar e-mail de confirmação
+                      </button>
+                    ) : null}
                   </MotionDiv>
                 ) : null}
 

@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 
 import { useSupabaseAuth } from '@/hooks/useSupabaseAuth'
-import { translateAuthError } from '@/utils/authErrors'
+import { isEmailNotConfirmed, translateAuthError } from '@/utils/authErrors'
 import { isSupabaseConfigured } from '@/services/supabaseClient'
 import { AnalyticsConsent } from '@/components/ui/AnalyticsConsent'
 import { FinanceDataProvider } from '@/context/FinanceDataProvider'
@@ -59,7 +59,7 @@ function LoggedOutFallback({ children }) {
 }
 
 function App() {
-  const { user, loading, signIn, signUp, signOut, resetPassword, updatePassword, cancelRecovery, recovering, error: authError } = useSupabaseAuth()
+  const { user, loading, signIn, signUp, signOut, resetPassword, resendConfirmation, updatePassword, cancelRecovery, recovering, error: authError } = useSupabaseAuth()
   const [isSubmitting, setIsSubmitting] = useState(false)
   usePrefetchDashboard(!user && !loading)
 
@@ -76,9 +76,15 @@ function App() {
         const result = await signUp(values)
         if (result.error) return { error: translateAuthError(result.error) }
         if (result.needsConfirmation) {
-          return { success: `Conta criada! Enviamos um link de confirmação para ${values.email}.` }
+          return { success: `Conta criada! Enviamos um link de confirmação para ${values.email}. Se não aparecer em alguns minutos, veja a caixa de spam.` }
         }
         return {}
+      }
+
+      if (type === 'resend') {
+        const result = await resendConfirmation(values)
+        if (result.error) return { error: translateAuthError(result.error) }
+        return { success: `Enviamos um novo link de confirmação para ${values.email}. Veja também a caixa de spam.` }
       }
 
       if (type === 'forgot') {
@@ -88,7 +94,9 @@ function App() {
       }
 
       const result = await signIn(values)
-      if (result.error) return { error: translateAuthError(result.error) }
+      if (result.error) {
+        return { error: translateAuthError(result.error), canResend: isEmailNotConfirmed(result.error) }
+      }
       return {}
     } catch (unexpected) {
       return { error: translateAuthError(unexpected) }
