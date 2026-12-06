@@ -2,7 +2,7 @@ import clsx from 'clsx'
 
 export function DataTable({ columns, data, rowKey, className }) {
   return (
-    <div className={clsx('overflow-hidden rounded-3xl border border-slate-900/10 bg-slate-950/[0.03] dark:border-white/10 dark:bg-white/[0.04]', className)}>
+    <div className={clsx('overflow-x-auto rounded-3xl border border-slate-900/10 bg-slate-950/[0.03] dark:border-white/10 dark:bg-white/[0.04]', className)}>
       <table className="w-full border-collapse text-left text-sm">
         <thead className="bg-slate-900/5 text-[11px] uppercase tracking-[0.22em] text-slate-500 dark:bg-white/5 dark:text-slate-400">
           <tr>

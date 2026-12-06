@@ -67,7 +67,7 @@ export function NotificationBell() {
   }
 
   return (
-    <div ref={rootRef} className="relative">
+    <div ref={rootRef} className="sm:relative">
       <button
         type="button"
         onClick={toggle}
@@ -88,12 +88,12 @@ export function NotificationBell() {
         <div
           role="region"
           aria-label="Notificações"
-          className="absolute right-0 top-full z-50 mt-2 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-3xl border border-slate-900/10 bg-white shadow-2xl shadow-slate-900/15 dark:border-white/10 dark:bg-slate-900"
+          className="absolute inset-x-3 top-full z-50 mt-2 overflow-hidden sm:inset-x-auto sm:right-0 sm:w-[22rem] rounded-3xl border border-slate-900/10 bg-white shadow-2xl shadow-slate-900/15 dark:border-white/10 dark:bg-slate-900"
         >
           <div className="border-b border-slate-900/10 px-4 py-3 dark:border-white/10">
             <p className="text-sm font-semibold text-slate-950 dark:text-white">Notificações</p>
           </div>
-          <ul className="max-h-[22rem] divide-y divide-slate-900/5 overflow-y-auto dark:divide-white/5">
+          <ul className="max-h-[60vh] divide-y sm:max-h-[22rem] divide-slate-900/5 overflow-y-auto dark:divide-white/5">
             {notifications.length === 0 ? (
               <li className="flex items-center gap-3 px-4 py-6 text-sm text-[var(--text-secondary)]">
                 <CheckCircle2 size={18} className="text-emerald-500" />

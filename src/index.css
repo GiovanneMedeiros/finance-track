@@ -109,14 +109,14 @@ html.theme-transition *::after {
 
 @layer components {
   .panel {
-    @apply rounded-[28px] border backdrop-blur-xl;
+    @apply rounded-[28px] border lg:backdrop-blur-xl;
     border-color: var(--panel-border);
     background: var(--surface);
     box-shadow: var(--shadow);
   }
 
   .panel-strong {
-    @apply rounded-[28px] border backdrop-blur-xl;
+    @apply rounded-[28px] border lg:backdrop-blur-xl;
     border-color: var(--panel-strong-border);
     background: var(--surface-strong);
     box-shadow: var(--shadow);
@@ -284,9 +284,14 @@ html.theme-transition *::after {
 .aurora {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(90px);
   opacity: 0.55;
-  will-change: transform;
+}
+
+@media (min-width: 1024px) {
+  .aurora {
+    filter: blur(90px);
+    will-change: transform;
+  }
 }
 
 .aurora-1 {
@@ -318,6 +323,10 @@ html.theme-transition *::after {
 
 .dark .aurora {
   opacity: 0.35;
+}
+
+@media (max-width: 1023px) {
+  .aurora { animation: none !important; }
 }
 
 @keyframes auroraDrift {

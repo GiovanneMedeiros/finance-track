@@ -43,7 +43,7 @@ export function Modal({ open, title, description, size = 'md', onClose, children
         onClick={onClose}
       />
 
-      <div className={clsx('panel-strong animated-enter relative z-10 w-full border-emerald-400/15 p-6 sm:p-7', sizeClasses[size])}>
+      <div className={clsx('panel-strong animated-enter relative z-10 max-h-[calc(100dvh-2rem)] w-full overflow-y-auto border-emerald-400/15 p-5 sm:p-7', sizeClasses[size])}>
         <div className="mb-6 flex items-start justify-between gap-4">
           <div className="space-y-2">
             <h2 className="text-2xl text-slate-950 dark:text-white">{title}</h2>

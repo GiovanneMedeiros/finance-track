@@ -18,6 +18,7 @@ test('parses semicolon-delimited Brazilian amounts and dates', () => {
       date: '2026-11-13',
     }],
     errors: [],
+    skipped: [],
     totalRows: 1,
   })
 })
@@ -49,4 +50,11 @@ test('rejects a CSV with an unclosed quoted field', () => {
     () => parseTransactionCsv('title,amount\n"Compra,10'),
     /aspas sem fechamento/,
   )
+})
+
+test('ignora pagamento recebido (valor negativo) sem tratar como erro', () => {
+  const result = parseTransactionCsv('date,title,amount\n2026-11-19,Pagamento recebido,"- 912,43"\n2026-11-30,Uber,"65,95"')
+  assert.equal(result.items.length, 1)
+  assert.equal(result.errors.length, 0)
+  assert.equal(result.skipped.length, 1)
 })

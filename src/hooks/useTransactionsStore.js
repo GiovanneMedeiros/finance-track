@@ -96,7 +96,6 @@ export function useTransactionsStore() {
   }, [])
 
   const addTransactions = useCallback(async (items) => {
-    setLoading(true)
     setError(null)
 
     try {
@@ -138,8 +137,6 @@ export function useTransactionsStore() {
     } catch (mutationError) {
       setError(mutationError.message || 'Não foi possível importar as transações.')
       throw mutationError
-    } finally {
-      setLoading(false)
     }
   }, [fetchTransactions])
 

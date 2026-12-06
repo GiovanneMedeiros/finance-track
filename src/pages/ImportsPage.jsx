@@ -21,7 +21,7 @@ const TEMPLATE = 'descricao;valor;tipo;categoria;data\nMercado;125,50;despesa;Al
 export function ImportsPage({ onSignOut }) {
   const { profile, isPremium } = useUserPlan()
   const { transactions, addTransactions } = useTransactions()
-  const { batches, loading, error: historyError, saveBatch, refresh } = useImportBatches()
+  const { batches, loading, error: historyError, saveBatch } = useImportBatches()
   const inputRef = useRef(null)
   const [fileName, setFileName] = useState('')
   const [parsed, setParsed] = useState(null)
@@ -53,6 +53,7 @@ export function ImportsPage({ onSignOut }) {
       setErrors(result.errors.slice(0, 10))
       if (result.errors.length > 10) setStatus(`Mais ${result.errors.length - 10} linha(s) inválida(s) não exibida(s).`)
       if (result.items.length === 0) setStatus('Nenhuma linha válida para importar.')
+      else if (result.skipped.length) setStatus(`${result.skipped.length} linha(s) de pagamento ou estorno foram ignoradas (não são compras).`)
     } catch (parseError) {
       setErrors([parseError.message || 'Não foi possível ler o CSV.'])
     }
@@ -63,21 +64,20 @@ export function ImportsPage({ onSignOut }) {
     setIsImporting(true)
     setStatus('')
     try {
+      const importedCount = parsed.items.length
+      const importedName = fileName
       await addTransactions(parsed.items)
       setParsed(null)
       setFileName('')
       if (inputRef.current) inputRef.current.value = ''
       try {
-        await saveBatch(fileName, parsed.items.length)
+        // saveBatch já coloca o novo lote no topo do histórico: não precisa buscar tudo de novo.
+        await saveBatch(importedName, importedCount)
       } catch (historySaveError) {
         setStatus(`Transações importadas; não foi possível salvar o histórico: ${historySaveError.message}`)
         return
       }
-      await refresh()
-      setStatus(`${parsed.items.length} transação(ões) importada(s) com sucesso.`)
-      setParsed(null)
-      setFileName('')
-      if (inputRef.current) inputRef.current.value = ''
+      setStatus(`${importedCount} transação(ões) importada(s) com sucesso.`)
     } catch (importError) {
       setErrors([importError.message || 'Falha ao importar transações.'])
     } finally {

@@ -104,6 +104,7 @@ export function parseTransactionCsv(text) {
 
   const items = []
   const errors = []
+  const skipped = []
   rows.slice(1).forEach((row, rowIndex) => {
     const lineNumber = rowIndex + 2
     const title = row[titleIndex]?.trim()
@@ -115,6 +116,12 @@ export function parseTransactionCsv(text) {
         ? 'expense'
         : null
     const date = parseDate(dateIndex >= 0 ? row[dateIndex]?.trim() : '')
+
+    // Valor negativo na fatura = pagamento recebido ou estorno, não uma compra: pula sem tratar como erro.
+    if (title && !amount && type && date && /^\s*-\s*\d/.test(row[amountIndex] ?? '')) {
+      skipped.push(`Linha ${lineNumber}: "${title}" ignorada (pagamento ou estorno).`)
+      return
+    }
 
     if (!title || !amount || !type || !date) {
       const reasons = [
@@ -137,5 +144,5 @@ export function parseTransactionCsv(text) {
     })
   })
 
-  return { items, errors, totalRows: rows.length - 1 }
+  return { items, errors, skipped, totalRows: rows.length - 1 }
 }
