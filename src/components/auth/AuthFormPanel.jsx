@@ -1,7 +1,7 @@
-import { forwardRef, useState } from 'react'
+import { forwardRef, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, CheckCircle2, KeyRound, Lock, Mail, MailCheck, ShieldCheck, User, UserPlus } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CheckCircle2, KeyRound, Lock, Mail, MailCheck, RefreshCw, ShieldCheck, User, UserPlus } from 'lucide-react'
 
 import { AuthField } from '@/components/auth/AuthField'
 import { PasswordStrength } from '@/components/auth/PasswordStrength'
@@ -46,6 +46,70 @@ function GoogleIcon() {
       <path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z" />
       <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z" />
     </svg>
+  )
+}
+
+const RESEND_COOLDOWN = 60
+
+// Depois do cadastro: deixa claro o que fazer em seguida e permite reenviar o link.
+function CheckEmailCard({ email, isSubmitting, onResend, onLogin }) {
+  const [cooldown, setCooldown] = useState(RESEND_COOLDOWN)
+  const [note, setNote] = useState('')
+  const [failure, setFailure] = useState('')
+
+  useEffect(() => {
+    if (cooldown <= 0) return undefined
+    const timer = setTimeout(() => setCooldown((value) => value - 1), 1000)
+    return () => clearTimeout(timer)
+  }, [cooldown])
+
+  const resend = async () => {
+    setNote('')
+    setFailure('')
+    const outcome = await onResend()
+    if (outcome?.error) {
+      setFailure(outcome.error)
+      return
+    }
+    setNote('Novo link enviado. Veja também Spam e Promoções.')
+    setCooldown(RESEND_COOLDOWN)
+  }
+
+  return (
+    <div className="space-y-5" role="status">
+      <div className="rounded-2xl border border-emerald-300/60 bg-emerald-50 p-4 text-sm text-emerald-900 dark:border-emerald-400/30 dark:bg-emerald-950/30 dark:text-emerald-100">
+        <p className="flex items-center gap-2 font-semibold">
+          <MailCheck size={18} className="shrink-0" />
+          Falta só confirmar seu e-mail
+        </p>
+        <p className="mt-2">
+          Enviamos um link para <strong className="break-all">{email}</strong>.
+        </p>
+        <ol className="mt-3 list-decimal space-y-1 pl-5">
+          <li>Abra seu e-mail agora.</li>
+          <li>Não achou? Veja <strong>Spam</strong> e <strong>Promoções</strong>.</li>
+          <li>Toque em <strong>Confirmar meu e-mail</strong> para entrar.</li>
+        </ol>
+      </div>
+      {note ? <p className="text-sm text-emerald-700 dark:text-emerald-300">{note}</p> : null}
+      {failure ? <p role="alert" className="text-sm text-rose-600">{failure}</p> : null}
+      <button
+        type="button"
+        disabled={isSubmitting || cooldown > 0}
+        onClick={() => void resend()}
+        className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        <RefreshCw size={16} />
+        {cooldown > 0 ? `Reenviar e-mail em ${cooldown}s` : 'Reenviar e-mail'}
+      </button>
+      <button
+        type="button"
+        onClick={onLogin}
+        className="inline-flex h-13 w-full items-center justify-center rounded-2xl border border-slate-900/10 bg-white/60 text-sm font-semibold text-slate-800 transition hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.08]"
+      >
+        Já confirmei: ir para o login
+      </button>
+    </div>
   )
 }
 
@@ -148,7 +212,14 @@ export const AuthFormPanel = forwardRef(function AuthFormPanel(
               <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">{text.subtitle}</p>
             </div>
 
-            {result?.success ? (
+            {result?.success && mode === 'register' ? (
+              <CheckEmailCard
+                email={values.email.trim()}
+                isSubmitting={isSubmitting}
+                onResend={() => onSubmit({ type: 'resend', values: { email: values.email.trim() } })}
+                onLogin={() => changeMode('login')}
+              />
+            ) : result?.success ? (
               <div className="space-y-5">
                 <div
                   role="status"
@@ -176,11 +247,16 @@ export const AuthFormPanel = forwardRef(function AuthFormPanel(
                         const outcome = await onSubmit({ type: 'google', values: {} })
                         if (outcome?.error) setResult(outcome)
                       }}
-                      className="inline-flex h-13 w-full items-center justify-center gap-3 rounded-2xl border border-slate-900/10 bg-white text-sm font-semibold text-slate-800 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-70 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.08]"
+                      className={`inline-flex h-13 w-full items-center justify-center gap-3 rounded-2xl border bg-white text-sm font-semibold text-slate-800 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-70 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.08] ${mode === 'register' ? 'border-emerald-500/50 shadow-[0_8px_24px_-12px_rgba(16,185,129,0.55)] dark:border-emerald-400/40' : 'border-slate-900/10 dark:border-white/10'}`}
                     >
                       <GoogleIcon />
                       {mode === 'register' ? 'Cadastrar com Google' : 'Entrar com Google'}
                     </button>
+                    {mode === 'register' ? (
+                      <p className="text-center text-xs font-medium text-emerald-700 dark:text-emerald-300">
+                        Mais rápido: entra na hora, sem confirmar e-mail.
+                      </p>
+                    ) : null}
                     {mode === 'register' ? (
                       <p className="text-center text-xs text-slate-500 dark:text-slate-400">
                         Ao continuar com o Google, você aceita os{' '}
