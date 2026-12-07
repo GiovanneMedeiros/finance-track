@@ -17,7 +17,7 @@ export function Header({ currentDateLabel, onOpenModal, onOpenInvoice, onSignOut
         <div className="min-w-0 shrink space-y-2">
           <div className="hidden items-center gap-2 rounded-full border border-slate-900/10 bg-slate-900/[0.04] px-3 py-1 text-[11px] sm:inline-flex uppercase tracking-[0.26em] text-emerald-700 transition-colors duration-300 dark:border-white/10 dark:bg-white/[0.04] dark:text-emerald-200/75">
             <Sparkles size={13} />
-            Visao financeira
+            Visão financeira
           </div>
 
           <div>

@@ -77,8 +77,8 @@ export function AddTransactionForm({ onSubmit, onCancel, initialValues }) {
     <form className="space-y-4" onSubmit={handleSubmit}>
       {submitError ? <p role="alert" className="text-sm text-rose-600">{submitError}</p> : null}
       <Input
-        label="Descricao"
-        placeholder="Ex.: Salario, Aluguel, Uber"
+        label="Descrição"
+        placeholder="Ex.: Salário, Aluguel, Uber"
         value={values.title}
         error={errors.title}
         onChange={(event) => updateField('title', event.target.value)}
