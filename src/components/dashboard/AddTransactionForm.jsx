@@ -1,13 +1,13 @@
 import { useState } from 'react'
 
-import { CATEGORIES } from '@/constants/categories'
+import { CATEGORIES, categoryLabel } from '@/constants/categories'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { MoneyInput } from '@/components/ui/MoneyInput'
 
 const categoryOptions = CATEGORIES.map((category) => ({
   value: category,
-  label: category,
+  label: categoryLabel(category),
 }))
 
 const typeOptions = [
@@ -18,7 +18,7 @@ const typeOptions = [
 const getInitialValues = () => ({
   title: '',
   amount: '',
-  type: 'income',
+  type: 'expense',
   category: CATEGORIES[0],
   date: new Date().toISOString().slice(0, 10),
 })
@@ -43,7 +43,7 @@ export function AddTransactionForm({ onSubmit, onCancel, initialValues }) {
     const nextErrors = {}
 
     if (!values.title.trim()) {
-      nextErrors.title = 'Informe uma descricao.'
+      nextErrors.title = 'Informe uma descrição.'
     }
 
     if (!values.amount || Number(values.amount) <= 0) {
@@ -51,7 +51,7 @@ export function AddTransactionForm({ onSubmit, onCancel, initialValues }) {
     }
 
     if (!values.date) {
-      nextErrors.date = 'Selecione a data da transacao.'
+      nextErrors.date = 'Selecione a data da transação.'
     }
 
     if (Object.keys(nextErrors).length > 0) {
@@ -122,7 +122,7 @@ export function AddTransactionForm({ onSubmit, onCancel, initialValues }) {
         <Button type="button" variant="ghost" onClick={onCancel}>
           Cancelar
         </Button>
-        <Button type="submit">Salvar transacao</Button>
+        <Button type="submit">Salvar transação</Button>
       </div>
     </form>
   )

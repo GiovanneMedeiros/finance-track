@@ -13,7 +13,7 @@ import { SectionHeader } from '@/components/ui/SectionHeader'
 import { useMonthlyBudgets } from '@/hooks/useMonthlyBudgets'
 import { useTransactions } from '@/hooks/useTransactions'
 import { useUserPlan } from '@/hooks/useUserPlan'
-import { CATEGORIES } from '@/constants/categories'
+import { CATEGORIES, categoryLabel } from '@/constants/categories'
 import { formatCurrency, formatLongDate } from '@/utils/formatters'
 
 function currentMonth() {
@@ -91,18 +91,18 @@ export function PlanningPage({ onSignOut }) {
               return (
                 <Card key={category} className="p-5">
                   <div className="flex items-center justify-between gap-3">
-                    <h2 className="text-lg font-semibold">{category}</h2>
+                    <h2 className="text-lg font-semibold">{categoryLabel(category)}</h2>
                     <span className="text-xs text-[var(--text-secondary)]">Gasto: {formatCurrency(spent)}</span>
                   </div>
                   <div className="mt-4 flex gap-2">
                     <MoneyInput
-                      aria-label={`Limite mensal para ${category}`}
+                      aria-label={`Limite mensal para ${categoryLabel(category)}`}
                       value={drafts[category] ?? budget?.amount ?? ''}
                       onChange={(event) => setDrafts((current) => ({ ...current, [category]: event.target.value }))}
                       className="min-w-0 flex-1 rounded-xl border border-slate-900/10 bg-white/70 px-3 py-2 text-sm dark:border-white/10 dark:bg-white/5"
                       placeholder="Limite mensal (R$)"
                     />
-                    <Button aria-label={`Salvar limite para ${category}`} onClick={() => void handleSave(category)} disabled={savingCategory === category}>
+                    <Button aria-label={`Salvar limite para ${categoryLabel(category)}`} onClick={() => void handleSave(category)} disabled={savingCategory === category}>
                       <Save size={15} /> <span className="hidden sm:inline">{savingCategory === category ? 'Salvando' : 'Salvar'}</span>
                     </Button>
                   </div>

@@ -1,4 +1,4 @@
-import { CATEGORY_FILTERS } from '@/constants/categories'
+import { CATEGORY_FILTERS, categoryLabel } from '@/constants/categories'
 import { formatCurrency } from '@/utils/formatters'
 
 const resolveTransactionDate = (transaction) => transaction.date || transaction.created_at || transaction.updated_at || ''
@@ -128,7 +128,7 @@ export function buildMonthlyForecast(transactions) {
 export function buildCategoryFilters(transactions) {
   return CATEGORY_FILTERS.map((category) => ({
     value: category,
-    label: category,
+    label: categoryLabel(category),
     count:
       category === 'Todas'
         ? transactions.length

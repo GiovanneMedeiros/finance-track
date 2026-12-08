@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Download, FileUp, Upload } from 'lucide-react'
 
+import { categoryLabel } from '@/constants/categories'
 import { AppShell } from '@/app/AppShell'
 import { Header } from '@/components/layout/Header'
 import { Sidebar } from '@/components/layout/Sidebar'
@@ -128,7 +129,7 @@ export function ImportsPage({ onSignOut }) {
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[480px] text-left text-sm">
                     <thead className="text-xs text-[var(--text-secondary)]"><tr><th className="py-2">Data</th><th>Descrição</th><th>Categoria</th><th>Tipo</th><th className="text-right">Valor</th></tr></thead>
-                    <tbody>{parsed.items.slice(0, 8).map((item, index) => <tr key={`${item.date}-${item.title}-${index}`} className="border-t border-slate-900/5 dark:border-white/5"><td className="py-2">{new Date(`${item.date}T12:00:00`).toLocaleDateString('pt-BR')}</td><td>{item.title}</td><td>{item.category}</td><td>{item.type === 'income' ? 'Receita' : 'Despesa'}</td><td className="text-right">{item.amount.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</td></tr>)}</tbody>
+                    <tbody>{parsed.items.slice(0, 8).map((item, index) => <tr key={`${item.date}-${item.title}-${index}`} className="border-t border-slate-900/5 dark:border-white/5"><td className="py-2">{new Date(`${item.date}T12:00:00`).toLocaleDateString('pt-BR')}</td><td>{item.title}</td><td>{categoryLabel(item.category)}</td><td>{item.type === 'income' ? 'Receita' : 'Despesa'}</td><td className="text-right">{item.amount.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</td></tr>)}</tbody>
                   </table>
                 </div>
               ) : null}

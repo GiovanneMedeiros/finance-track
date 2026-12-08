@@ -1,3 +1,4 @@
+import { categoryLabel } from '../constants/categories.js'
 import { formatCurrency } from './formatters.js'
 
 // Avisos do sino, calculados a partir dos dados da própria pessoa (nada é enviado a servidor).
@@ -99,7 +100,7 @@ export function buildNotifications({
         items.push({
           id: `budget:${budget.category}:${month}:over`,
           tone: 'danger',
-          title: `Orçamento de ${budget.category} estourado`,
+          title: `Orçamento de ${categoryLabel(budget.category)} estourado`,
           description: `Você gastou ${formatCurrency(used)} de um limite de ${formatCurrency(limit)}.`,
           to: '/planning',
         })
@@ -107,7 +108,7 @@ export function buildNotifications({
         items.push({
           id: `budget:${budget.category}:${month}:near`,
           tone: 'warning',
-          title: `${budget.category} chegou a ${Math.floor(percent)}% do limite`,
+          title: `${categoryLabel(budget.category)} chegou a ${Math.floor(percent)}% do limite`,
           description: `Gasto de ${formatCurrency(used)} em um limite de ${formatCurrency(limit)}.`,
           to: '/planning',
         })

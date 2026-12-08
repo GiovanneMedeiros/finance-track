@@ -1,5 +1,6 @@
 import { Landmark, Pencil, Trash2 } from 'lucide-react'
 
+import { categoryLabel } from '@/constants/categories'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { formatCurrency, formatShortDate } from '@/utils/formatters'
@@ -20,7 +21,7 @@ export function TransactionList({ transactions, onRemove, onEdit }) {
           <h3 className="text-lg text-slate-950 dark:text-white">Transações recentes</h3>
         </div>
         <p className="text-[13px] text-[var(--text-secondary)]">
-          {transactions.length} transacoes exibidas
+          {transactions.length} transações exibidas
         </p>
       </div>
 
@@ -43,7 +44,7 @@ export function TransactionList({ transactions, onRemove, onEdit }) {
               <div>
                 <strong className="block text-[14px] text-slate-950 dark:text-white">{transaction.title}</strong>
                 <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[13px] text-[var(--text-secondary)]">
-                  <span>{transaction.category}</span>
+                  <span>{categoryLabel(transaction.category)}</span>
                   <span className="h-1 w-1 rounded-full bg-slate-500" />
                   <span>{formatShortDate(transaction.date)}</span>
                   {transaction.source === 'open_finance' ? (

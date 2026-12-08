@@ -2,16 +2,9 @@ import { Check, FileUp, Plus, X } from 'lucide-react'
 
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
-import { useLocalStorage } from '@/hooks/useLocalStorage'
 
-const DISMISS_KEY = 'finance-track:onboarding-dismissed'
-
-// Guia do primeiro acesso: aparece só enquanto a conta não tem nenhuma transação.
-export function OnboardingChecklist({ transactionCount, loading, onAddTransaction, onImport }) {
-  const [dismissed, setDismissed] = useLocalStorage(DISMISS_KEY, false)
-
-  if (loading || transactionCount > 0 || dismissed === true) return null
-
+// Guia do primeiro acesso: o painel o mostra sozinho enquanto a conta não tem nenhuma transação.
+export function OnboardingChecklist({ onAddTransaction, onImport, onDismiss }) {
   const steps = [
     { done: true, title: 'Conta criada', text: 'Tudo certo, você já está dentro.' },
     {
@@ -30,7 +23,7 @@ export function OnboardingChecklist({ transactionCount, loading, onAddTransactio
     <Card className="animated-enter relative overflow-hidden border-emerald-400/20 p-5 sm:p-6" strong>
       <button
         type="button"
-        onClick={() => setDismissed(true)}
+        onClick={onDismiss}
         aria-label="Dispensar o guia de primeiros passos"
         className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--text-secondary)] transition hover:bg-slate-900/[0.06] hover:text-slate-950 dark:hover:bg-white/[0.08] dark:hover:text-white"
       >

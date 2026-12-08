@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 
+import { categoryLabel } from '@/constants/categories'
 import { AppShell } from '@/app/AppShell'
 import { Header } from '@/components/layout/Header'
 import { Sidebar } from '@/components/layout/Sidebar'
@@ -107,7 +108,7 @@ export function ReportsPage({ onSignOut }) {
             <div className="mt-4 space-y-3">
               {report.categories.map(([category, amount]) => {
                 const percent = report.expense > 0 ? Math.round((amount / report.expense) * 100) : 0
-                return <div key={category}><div className="flex justify-between gap-3 text-sm"><span>{category}</span><span className="text-[var(--text-secondary)]">{formatCurrency(amount)} · {percent}%</span></div><div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-900/10 dark:bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-blue-400" style={{ width: `${percent}%` }} /></div></div>
+                return <div key={category}><div className="flex justify-between gap-3 text-sm"><span>{categoryLabel(category)}</span><span className="text-[var(--text-secondary)]">{formatCurrency(amount)} · {percent}%</span></div><div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-900/10 dark:bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-blue-400" style={{ width: `${percent}%` }} /></div></div>
               })}
             </div>
           ) : <p className="mt-3 text-sm text-[var(--text-secondary)]">Nenhuma despesa registrada no mês atual.</p>}

@@ -1,4 +1,5 @@
 import { ArrowUpRight, TrendingUp } from 'lucide-react'
+import { categoryLabel } from '@/constants/categories'
 import { Card } from '@/components/ui/Card'
 
 export function PremiumInsightsCard({ insights, forecast }) {
@@ -18,7 +19,7 @@ export function PremiumInsightsCard({ insights, forecast }) {
         <div className="rounded-3xl border border-slate-900/10 bg-slate-900/[0.04] p-4 dark:border-white/10 dark:bg-white/[0.04]">
           <p className="text-sm text-slate-700 dark:text-slate-300">Categoria mais pesada</p>
           <p className="mt-2 text-lg font-semibold text-slate-950 dark:text-white">
-            {insights.topCategory} · {insights.categoryRatio}% das despesas
+            {categoryLabel(insights.topCategory)} · {insights.categoryRatio}% das despesas
           </p>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{insights.suggestion}</p>
         </div>
