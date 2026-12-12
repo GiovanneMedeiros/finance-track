@@ -30,7 +30,7 @@ const navLinks = [
 export function AuthPage({ onAuthenticate, authError, isSubmitting }) {
   const [formHighlight, setFormHighlight] = useState(false)
   // Link do e-mail expirado: já abre o formulário em "Esqueci a senha", com o aviso.
-  const [authMode, setAuthMode] = useState(initialAuthLink.error ? 'forgot' : 'login')
+  const [authMode, setAuthMode] = useState(initialAuthLink.error && !initialAuthLink.social ? 'forgot' : 'login')
   const [menuOpen, setMenuOpen] = useState(false)
   const formPanelRef = useRef(null)
   const emailInputRef = useRef(null)
